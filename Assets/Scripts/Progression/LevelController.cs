@@ -44,12 +44,30 @@ namespace ChickenInvader
             int next = GameManager.NextLevelIndex(manager.State.LevelIndex, manager.LevelCount);
             try { manager.SaveAfterLevel(next); }
             catch (Exception exception) { Debug.LogException(exception, this); }
-            manager.ShowLevelResult(next < 0);
-            if (next >= 0) transition = StartCoroutine(FinishLevel(next));
+            transition = StartCoroutine(FinishLevel(next));
         }
 
         private IEnumerator FinishLevel(int next)
         {
+            yield return rounds.WaitForPickupWindow(0.65f);
+            if (!manager.AllowsGameplay)
+            {
+                transition = null;
+                yield break;
+            }
+            // Refresh the next-level checkpoint with the rewards collected during the grace period.
+            if (next >= 0)
+            {
+                try { manager.SaveAfterLevel(next); }
+                catch (Exception exception) { Debug.LogException(exception, this); }
+            }
+            rounds.ClearTransientObjects();
+            manager.ShowLevelResult(next < 0);
+            if (next < 0)
+            {
+                transition = null;
+                yield break;
+            }
             yield return new WaitForSecondsRealtime(transitionDelay);
             transition = null;
             try

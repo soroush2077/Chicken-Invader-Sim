@@ -12,6 +12,8 @@ namespace ChickenInvader
         [SerializeField] private ChickenFormation chickenFormation;
         [SerializeField] private AsteroidSpawner asteroidSpawner;
         [SerializeField, Min(0f)] private float pickupSeconds = 2f;
+        [Tooltip("Maximum total collection time after a wave or boss. Pickups that remain after a normal wave can carry into the next wave.")]
+        [SerializeField, Min(0f)] private float maxPickupSeconds = 6f;
         [SerializeField] private RoundPhase phase;
         private GameManager manager;
         private Coroutine runner;
@@ -103,9 +105,9 @@ namespace ChickenInvader
                 } while (next == roundIndex);
 
                 phase = RoundPhase.Intermission;
-                yield return new WaitForSeconds(pickupSeconds);
+                yield return WaitForPickupWindow(pickupSeconds);
                 if (manager.State.IsGameOver) yield break;
-                ClearTransientObjects(keepFood: true);
+                ClearTransientObjects(keepPickups: true);
                 if (next < 0)
                 {
                     runner = null;
@@ -176,8 +178,44 @@ namespace ChickenInvader
             boss.Defeated -= OnBossDefeated;
             SetActiveBoss(null);
             phase = RoundPhase.Cleared;
-            ClearTransientObjects();
+            ClearTransientObjects(keepPickups: true);
             BossDefeated?.Invoke(level);
+        }
+
+        internal IEnumerator WaitForPickupWindow(float minimumSeconds)
+        {
+            // Capture after the final death has finished invoking all reward listeners.
+            yield return null;
+            var food = FindObjectsByType<FoodPickup>();
+            var gifts = FindObjectsByType<WeaponGift>();
+            Camera camera = Camera.main;
+            float elapsed = 0f;
+            while (!manager.State.IsGameOver && !manager.IsLoading)
+            {
+                if (manager.AllowsGameplay)
+                {
+                    bool hasPickups = false;
+                    foreach (var pickup in food)
+                        if (pickup != null && pickup.IsAvailable && InPickupArea(pickup, camera)) { hasPickups = true; break; }
+                    if (!hasPickups)
+                        foreach (var gift in gifts)
+                            if (gift != null && gift.IsAvailable && InPickupArea(gift, camera)) { hasPickups = true; break; }
+                    if (!ShouldWaitForPickups(elapsed, minimumSeconds, maxPickupSeconds, hasPickups)) yield break;
+                    elapsed += Time.deltaTime;
+                }
+                yield return null;
+            }
+        }
+
+        internal static bool ShouldWaitForPickups(float elapsed, float minimumSeconds, float maximumSeconds, bool hasPickups) =>
+            elapsed < minimumSeconds || (hasPickups && elapsed < maximumSeconds);
+
+        private bool InPickupArea(Behaviour pickup, Camera camera)
+        {
+            if (pickup.gameObject.scene != gameObject.scene) return false;
+            if (camera == null) return true;
+            Vector3 p = camera.WorldToViewportPoint(pickup.transform.position);
+            return p.z > 0f && p.x >= 0f && p.x <= 1f && p.y >= 0f;
         }
 
         private void SetActiveBoss(BossController boss)
@@ -186,16 +224,17 @@ namespace ChickenInvader
             ActiveBossChanged?.Invoke(boss);
         }
 
-        private void ClearTransientObjects(bool keepFood = false)
+        internal void ClearTransientObjects(bool keepPickups = false)
         {
             foreach (var nuke in FindObjectsByType<NukeProjectile>())
                 if (nuke.gameObject.scene == gameObject.scene) nuke.Cancel();
             foreach (var pool in FindObjectsByType<PrefabPool>())
             {
                 if (pool.gameObject.scene != gameObject.scene) continue;
-                if (keepFood && pool.Prefab != null && pool.Prefab.TryGetComponent<FoodPickup>(out _)) continue;
+                if (keepPickups && pool.Prefab != null && pool.Prefab.TryGetComponent<FoodPickup>(out _)) continue;
                 pool.DespawnAll();
             }
+            if (keepPickups) return;
             foreach (var gift in FindObjectsByType<WeaponGift>())
             {
                 if (gift.gameObject.scene != gameObject.scene) continue;

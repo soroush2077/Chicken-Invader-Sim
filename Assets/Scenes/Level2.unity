@@ -175,11 +175,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2123293283034559840, guid: acc91af415dd62c44aa535ebd6532342, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.8138943
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2123293283034559840, guid: acc91af415dd62c44aa535ebd6532342, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.78974736
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 2123293283034559840, guid: acc91af415dd62c44aa535ebd6532342, type: 3}
       propertyPath: m_LocalPosition.z
@@ -287,6 +287,7 @@ MonoBehaviour:
   chickenFormation: {fileID: 1884985323}
   asteroidSpawner: {fileID: 1631189237}
   pickupSeconds: 2
+  maxPickupSeconds: 6
   phase: 0
 --- !u!114 &373545373
 MonoBehaviour:
@@ -733,16 +734,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3578116505973465810, guid: 18cb30f6541777d4e919c8b69845856b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3578116505973465810, guid: 18cb30f6541777d4e919c8b69845856b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5869657626081351742, guid: 18cb30f6541777d4e919c8b69845856b, type: 3}
       propertyPath: m_Name
       value: UI
-      objectReference: {fileID: 0}
-    - target: {fileID: 6538322016104269705, guid: 18cb30f6541777d4e919c8b69845856b, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8314432536532724351, guid: 18cb30f6541777d4e919c8b69845856b, type: 3}
       propertyPath: m_Pivot.x

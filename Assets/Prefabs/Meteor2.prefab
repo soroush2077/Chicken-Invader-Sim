@@ -253,6 +253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.HitFlash
   duration: 0.12
   flashTint: {r: 1, g: 0.25, b: 0.25, a: 0.4}
+  whiteFlashMaterial: {fileID: 0}
 --- !u!114 &6295726379771025208
 MonoBehaviour:
   m_ObjectHideFlags: 0

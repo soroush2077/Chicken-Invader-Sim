@@ -13,6 +13,7 @@ namespace ChickenInvader
         private Vector3 destination;
         private bool launched;
         private bool resolved;
+        public event Action Detonated;
 
         internal bool IsConfigured => enabled && gameObject.activeSelf && travelSpeed > 0f &&
             !float.IsNaN(travelSpeed) && !float.IsInfinity(travelSpeed);
@@ -51,6 +52,7 @@ namespace ChickenInvader
             resolved = true;
             Debug.Assert((transform.position - destination).sqrMagnitude <= 0.0001f,
                 "The nuke must reach the screen center before applying damage.");
+            Detonated?.Invoke();
             // Nukes are rare, so a scene scan keeps their targets consistent with existing bomb rules.
             foreach (var target in FindObjectsByType<Health>())
             {

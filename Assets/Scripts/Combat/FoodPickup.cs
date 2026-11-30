@@ -12,6 +12,7 @@ namespace ChickenInvader
         private PooledObject pooled;
 
         internal float FallSpeed => fallSpeed;
+        internal bool IsAvailable => isActiveAndEnabled && pooled != null && pooled.IsSpawned;
 
         private void Awake() => pooled = GetComponent<PooledObject>();
 

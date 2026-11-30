@@ -11,6 +11,7 @@ namespace ChickenInvader
         [SerializeField] private bool consumeOnContact;
         private bool consumed;
         private Health health;
+        public event System.Action Consumed;
 
         private void Awake()
         {
@@ -35,7 +36,11 @@ namespace ChickenInvader
             if (target == null) return;
 
             // Eggs/shots are consumed even when the target's invulnerability rejects the hit.
-            if (consumeOnContact) consumed = true;
+            if (consumeOnContact)
+            {
+                consumed = true;
+                Consumed?.Invoke();
+            }
             target.TakeDamage(damage);
             if (!consumeOnContact) return;
             var pooled = GetComponent<PooledObject>();

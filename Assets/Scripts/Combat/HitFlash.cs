@@ -8,9 +8,11 @@ namespace ChickenInvader
     {
         [SerializeField, Min(0.01f)] private float duration = 0.12f;
         [SerializeField] private Color flashTint = new Color(1f, 0.25f, 0.25f, 0.4f);
+        [SerializeField] private Material whiteFlashMaterial;
         private Health health;
         private SpriteRenderer[] visuals;
         private Color[] normalColors;
+        private Material[] normalMaterials;
         private float flashUntil;
 
         private void Awake()
@@ -18,7 +20,12 @@ namespace ChickenInvader
             health = GetComponent<Health>();
             visuals = GetComponentsInChildren<SpriteRenderer>(true);
             normalColors = new Color[visuals.Length];
-            for (int i = 0; i < visuals.Length; i++) normalColors[i] = visuals[i].color;
+            normalMaterials = new Material[visuals.Length];
+            for (int i = 0; i < visuals.Length; i++)
+            {
+                normalColors[i] = visuals[i].color;
+                normalMaterials[i] = visuals[i].sharedMaterial;
+            }
         }
 
         private void OnEnable()
@@ -37,7 +44,10 @@ namespace ChickenInvader
         {
             flashUntil = Time.time + duration;
             for (int i = 0; i < visuals.Length; i++)
-                visuals[i].color = new Color(flashTint.r, flashTint.g, flashTint.b, normalColors[i].a * flashTint.a);
+            {
+                if (whiteFlashMaterial != null) visuals[i].sharedMaterial = whiteFlashMaterial;
+                else visuals[i].color = new Color(flashTint.r, flashTint.g, flashTint.b, normalColors[i].a * flashTint.a);
+            }
         }
 
         private void Update()
@@ -49,7 +59,11 @@ namespace ChickenInvader
         {
             flashUntil = 0f;
             for (int i = 0; i < visuals.Length; i++)
-                if (visuals[i] != null) visuals[i].color = normalColors[i];
+            {
+                if (visuals[i] == null) continue;
+                visuals[i].color = normalColors[i];
+                if (whiteFlashMaterial != null) visuals[i].sharedMaterial = normalMaterials[i];
+            }
         }
 
 #if UNITY_EDITOR
@@ -63,10 +77,13 @@ namespace ChickenInvader
             }
             Flash();
             for (int i = 0; i < visuals.Length; i++)
-                Debug.Assert(Mathf.Approximately(visuals[i].color.a, normalColors[i].a * flashTint.a));
+                Debug.Assert(whiteFlashMaterial != null
+                    ? visuals[i].sharedMaterial == whiteFlashMaterial
+                    : Mathf.Approximately(visuals[i].color.a, normalColors[i].a * flashTint.a));
             RestoreColors();
             Debug.Assert(flashUntil == 0f);
-            for (int i = 0; i < visuals.Length; i++) Debug.Assert(visuals[i].color == normalColors[i]);
+            for (int i = 0; i < visuals.Length; i++)
+                Debug.Assert(visuals[i].color == normalColors[i] && visuals[i].sharedMaterial == normalMaterials[i]);
             Debug.Log("Hit-flash reset checks completed; inspect the Console for assertion failures.", this);
         }
 #endif

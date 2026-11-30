@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using Button = UnityEngine.UI.Button;
+using Image = UnityEngine.UI.Image;
 using Slider = UnityEngine.UI.Slider;
 
 namespace ChickenInvader
@@ -16,6 +17,10 @@ namespace ChickenInvader
         [SerializeField] private TMP_Text foodText;
         [SerializeField] private Slider foodBar;
         [SerializeField] private Slider bossBar;
+        [SerializeField] private Image[] lifeHearts = System.Array.Empty<Image>();
+        [SerializeField] private Sprite fullHeart;
+        [SerializeField] private Sprite emptyHeart;
+        [SerializeField] private TMP_Text missileCount;
 
         [Header("Pause")]
         [SerializeField] private GameObject pausePanel;
@@ -102,9 +107,15 @@ namespace ChickenInvader
             var level = rounds.Level;
             bool isCurrentLevel = manager.CurrentLevel == level;
             int round = isCurrentLevel ? state.RoundIndex + 1 : 1;
-            statsText.text = $"Level {level.LevelNumber}   Round {round}/{level.Rounds.Length}\n" +
-                $"Lives {state.Lives}   Score {state.Score:N0}   Bombs {state.Bombs}";
-            foodText.text = $"Food {state.FoodProgress}/{manager.FoodForBomb}";
+            statsText.text = $"<color=#A9C0D6><size=18>LEVEL {level.LevelNumber}  /  ROUND {round} OF {level.Rounds.Length}</size></color>\n" +
+                $"<b>Score {state.Score:N0}</b>";
+            for (int i = 0; i < lifeHearts.Length; i++)
+            {
+                if (lifeHearts[i] != null)
+                    lifeHearts[i].sprite = i < state.Lives ? fullHeart : emptyHeart;
+            }
+            if (missileCount != null) missileCount.text = $"×{state.Bombs}";
+            foodText.text = $"Food   {state.FoodProgress} / {manager.FoodForBomb}";
             foodBar.maxValue = manager.FoodForBomb;
             foodBar.SetValueWithoutNotify(state.FoodProgress);
         }

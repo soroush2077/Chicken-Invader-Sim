@@ -10,17 +10,25 @@ namespace ChickenInvader
         [SerializeField, Min(0.1f)] private float lifetime = 12f;
         private bool collected;
         private float expiresAt;
+        private Camera playAreaCamera;
+        internal bool IsAvailable => isActiveAndEnabled && !collected;
 
         private void OnEnable()
         {
             collected = false;
             expiresAt = Time.time + lifetime;
+            playAreaCamera = Camera.main;
             GetComponent<Rigidbody2D>().linearVelocity = Vector2.down * fallSpeed;
         }
 
         private void Update()
         {
-            if (Time.time >= expiresAt) Destroy(gameObject);
+            if (Time.time >= expiresAt || (playAreaCamera != null &&
+                playAreaCamera.WorldToViewportPoint(transform.position).y < -0.2f))
+            {
+                collected = true;
+                Destroy(gameObject);
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other) => Collect(other);
