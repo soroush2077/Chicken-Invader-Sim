@@ -13,6 +13,7 @@ namespace ChickenInvader
         [SerializeField] private BombResponse bombResponse = BombResponse.Ignore;
         [SerializeField, Range(0.15f, 0.2f)] private float bombDamageFraction = 0.2f;
         public int MaxHealth => maxHealth;
+        public BombResponse BombReaction => bombResponse;
         public int CurrentHealth { get; private set; }
         public bool IsDead => CurrentHealth == 0;
         public event Action Died;
@@ -38,7 +39,7 @@ namespace ChickenInvader
         {
             if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
             if (!isActiveAndEnabled || IsDead) return false;
-            if (GameManager.Instance != null && GameManager.Instance.State.IsGameOver) return false;
+            if (GameManager.Instance != null && !GameManager.Instance.AllowsGameplay) return false;
             CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
             Damaged?.Invoke();
             if (!IsDead) return true;

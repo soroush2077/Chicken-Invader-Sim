@@ -163,7 +163,12 @@ namespace ChickenInvader
                 Time.time + wave.DiveInterval * UnityEngine.Random.Range(0.8f, 1.2f);
         }
 
-        private void OnDeath() => Resolve();
+        private void OnDeath()
+        {
+            if (resolved) return;
+            Resolve();
+            if (formation != null) formation.TryDropFood(transform.position);
+        }
 
         private void Resolve()
         {

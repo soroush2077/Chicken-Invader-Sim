@@ -1,22 +1,34 @@
 using System;
+using System.IO;
+using System.Runtime.Serialization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace ChickenInvader
 {
+    public enum GameFlow { MainMenu, Playing, Paused, LevelCleared, GameOver, Victory, Loading }
+
     [DefaultExecutionOrder(-100)]
     public sealed class GameManager : MonoBehaviour
     {
+        private const string MainMenuScene = "MainMenu";
         [SerializeField] private LevelDataSO[] levels = Array.Empty<LevelDataSO>();
+        [SerializeField, Min(1)] private int foodForBomb = 100;
         [SerializeField] private RunState state = new RunState();
+        private SaveSystem saves;
+        private SaveData retryCheckpoint;
 
         public static GameManager Instance { get; private set; }
         public RunState State => state;
         public int LevelCount => levels.Length;
+        public int FoodForBomb => Mathf.Max(1, foodForBomb);
         public LevelDataSO CurrentLevel => GetLevel(state.LevelIndex);
         public event Action Defeated;
         public event Action RunStarted;
-        public bool IsLoading { get; private set; }
+        public event Action<GameFlow> FlowChanged;
+        public GameFlow Flow { get; private set; }
+        public bool IsLoading => Flow == GameFlow.Loading;
+        public bool AllowsGameplay => Flow == GameFlow.Playing && !state.IsGameOver;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -35,7 +47,15 @@ namespace ChickenInvader
 
             Instance = this;
             state = new RunState();
-            Time.timeScale = 1f;
+            string saveDirectory = Application.persistentDataPath;
+#if UNITY_EDITOR
+            saveDirectory = Path.Combine(saveDirectory, "EditorSaves");
+#endif
+            saves = new SaveSystem(saveDirectory);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"Checkpoint path: {saves.SavePath}", this);
+#endif
+            SetFlow(FlowForScene(gameObject.scene.name));
             transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -50,34 +70,87 @@ namespace ChickenInvader
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (!IsLoading) return;
-            IsLoading = false;
-            Time.timeScale = 1f;
+            SetFlow(FlowForScene(scene.name));
         }
 
-        public void LoadLevel(int index)
+        private static GameFlow FlowForScene(string sceneName) =>
+            sceneName == MainMenuScene ? GameFlow.MainMenu : GameFlow.Playing;
+
+        private void SetFlow(GameFlow next)
         {
-            if (IsLoading) throw new InvalidOperationException("A scene load is already in progress.");
-            ValidateProgress(index, 0);
+            bool changed = Flow != next;
+            Flow = next;
+            Time.timeScale = RunsSimulation(next) ? 1f : 0f;
+            if (changed) FlowChanged?.Invoke(next);
+        }
+
+        internal static bool RunsSimulation(GameFlow flow) =>
+            flow == GameFlow.MainMenu || flow == GameFlow.Playing;
+
+        public void Pause()
+        {
+            if (AllowsGameplay) SetFlow(GameFlow.Paused);
+        }
+
+        public void Resume()
+        {
+            if (Flow == GameFlow.Paused) SetFlow(GameFlow.Playing);
+        }
+
+        public void ReturnToMenu()
+        {
+            if (Flow != GameFlow.Paused && Flow != GameFlow.GameOver &&
+                Flow != GameFlow.Victory && Flow != GameFlow.LevelCleared) return;
+            if (!Application.CanStreamedLevelBeLoaded(MainMenuScene))
+                throw new InvalidOperationException("Enable MainMenu in the Build Profiles Scene List.");
+            LoadScene(MainMenuScene);
+        }
+
+        internal void ShowLevelResult(bool isVictory)
+        {
+            if (AllowsGameplay) SetFlow(isVictory ? GameFlow.Victory : GameFlow.LevelCleared);
+        }
+
+        internal void LoadLevel(int index)
+        {
+            var checkpoint = state.CaptureCheckpoint();
+            checkpoint.levelIndex = index;
+            checkpoint.roundIndex = 0;
+            LoadCheckpoint(checkpoint, writeSave: false);
+        }
+
+        private string GetLoadableSceneName(int index, int round)
+        {
+            ValidateProgress(index, round);
             string sceneName = GetLevel(index).SceneName;
             if (string.IsNullOrWhiteSpace(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
                 throw new InvalidOperationException($"Scene '{sceneName}' is not available. Check LevelData's Scene Name and the enabled Build Profiles Scene List.");
+            return sceneName;
+        }
 
-            int previousLevel = state.LevelIndex;
-            int previousRound = state.RoundIndex;
-            float previousTimeScale = Time.timeScale;
-            IsLoading = true;
+        private void LoadCheckpoint(SaveData checkpoint, bool writeSave)
+        {
+            string sceneName = GetLoadableSceneName(checkpoint.levelIndex, checkpoint.roundIndex);
+            LoadScene(sceneName, checkpoint);
+            retryCheckpoint = null;
+            if (writeSave) WriteCheckpoint(checkpoint);
+        }
+
+        private void LoadScene(string sceneName, SaveData checkpoint = null)
+        {
+            if (IsLoading) throw new InvalidOperationException("A scene load is already in progress.");
+            SaveData previous = checkpoint != null ? state.CaptureCheckpoint() : null;
+            GameFlow previousFlow = Flow;
             try
             {
-                state.SetProgress(index, 0);
-                // Keep the old scene frozen until the replacement scene has loaded.
-                Time.timeScale = 0f;
+                SetFlow(GameFlow.Loading);
+                if (checkpoint != null) state.RestoreCheckpoint(checkpoint);
                 SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
             }
             catch
             {
-                IsLoading = false;
-                state.SetProgress(previousLevel, previousRound);
-                Time.timeScale = previousTimeScale;
+                if (previous != null) state.RestoreCheckpoint(previous);
+                SetFlow(previousFlow);
                 throw;
             }
         }
@@ -98,14 +171,88 @@ namespace ChickenInvader
             return levels[index];
         }
 
-        [ContextMenu("Start New Run")]
+#if UNITY_EDITOR
+        [ContextMenu("Start New Run (Play Mode)")]
+        private void TestStartNewRun()
+        {
+            if (Application.isPlaying && Instance == this && !IsLoading) StartNewRun();
+        }
+
+        [ContextMenu("Continue Run (Play Mode)")]
+        private void TestContinueRun()
+        {
+            if (Application.isPlaying && Instance == this) ContinueRun();
+        }
+
+        [ContextMenu("Retry Level (Play Mode)")]
+        private void TestRetryLevel()
+        {
+            if (Application.isPlaying && Instance == this && !RetryLevel())
+                Debug.LogWarning("Retry is available after defeat.", this);
+        }
+#endif
         public void StartNewRun()
         {
             if (IsLoading) throw new InvalidOperationException("Wait for the scene load before starting a new run.");
-            ValidateProgress(0, 0);
+            string firstScene = GetLoadableSceneName(0, 0);
+            if (SceneManager.GetActiveScene().name != firstScene)
+            {
+                LoadCheckpoint(new RunState().CaptureCheckpoint(), writeSave: true);
+                return;
+            }
             state.Reset();
-            Time.timeScale = 1f;
+            retryCheckpoint = null;
+            WriteCheckpoint(state.CaptureCheckpoint());
+            SetFlow(GameFlow.Playing);
             RunStarted?.Invoke();
+        }
+
+        public bool CanContinue() => !IsLoading && TryReadCheckpoint(out _, out _);
+
+        public bool ContinueRun()
+        {
+            if (TryContinueRun(out string error)) return true;
+            Debug.LogWarning(error ?? "No saved checkpoint is available.", this);
+            return false;
+        }
+
+        private bool TryContinueRun(out string error)
+        {
+            if (IsLoading)
+            {
+                error = "Wait for the scene load before continuing.";
+                return false;
+            }
+            if (!TryReadCheckpoint(out var checkpoint, out error)) return false;
+            LoadCheckpoint(checkpoint, writeSave: false);
+            return true;
+        }
+
+        private bool TryReadCheckpoint(out SaveData checkpoint, out string error)
+        {
+            if (!saves.TryRead(out checkpoint, out error)) return false;
+            if (!checkpoint.HasValidValues(FoodForBomb))
+            {
+                error = "Checkpoint has an unsupported version or invalid values.";
+                return false;
+            }
+            try
+            {
+                GetLoadableSceneName(checkpoint.levelIndex, checkpoint.roundIndex);
+                return true;
+            }
+            catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
+            {
+                error = $"Checkpoint cannot load: {ex.Message}";
+                return false;
+            }
+        }
+
+        public bool RetryLevel()
+        {
+            if (IsLoading || !state.IsGameOver || retryCheckpoint == null) return false;
+            LoadCheckpoint(retryCheckpoint, writeSave: true);
+            return true;
         }
 
         public void SetProgress(int levelIndex, int roundIndex)
@@ -114,18 +261,56 @@ namespace ChickenInvader
             state.SetProgress(levelIndex, roundIndex);
         }
 
+        internal void BeginRound(int levelIndex, int roundIndex)
+        {
+            SetProgress(levelIndex, roundIndex);
+            WriteCheckpoint(state.CaptureCheckpoint());
+        }
+
+        internal void SaveAfterLevel(int nextLevel)
+        {
+            if (nextLevel >= 0)
+            {
+                GetLoadableSceneName(nextLevel, 0);
+                var checkpoint = state.CaptureCheckpoint();
+                checkpoint.levelIndex = nextLevel;
+                checkpoint.roundIndex = 0;
+                WriteCheckpoint(checkpoint);
+                return;
+            }
+            try { saves.Clear(); }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                Debug.LogError($"Could not clear the completed checkpoint: {ex.Message}", this);
+            }
+        }
+
+        private void WriteCheckpoint(SaveData checkpoint)
+        {
+            try { saves.Write(checkpoint); }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is SerializationException)
+            {
+                Debug.LogError($"Could not save the checkpoint: {ex.Message}", this);
+            }
+        }
+
         public void AddScore(int amount) => state.AddScore(amount);
         public bool UpgradeWeapon() => state.UpgradeWeapon();
         public bool SpendBomb() => state.SpendBomb();
+        internal void CollectFood(int points, int progress) => state.CollectFood(points, progress, FoodForBomb);
 
         public bool TakePlayerHit()
         {
-            if (!state.TakePlayerHit()) return false;
+            if (!AllowsGameplay || !state.TakePlayerHit()) return false;
             if (state.IsGameOver)
             {
-                Time.timeScale = 0f;
+                retryCheckpoint = state.CaptureCheckpoint();
+                retryCheckpoint.roundIndex = 0;
+                retryCheckpoint.lives = 3;
+                WriteCheckpoint(retryCheckpoint);
+                SetFlow(GameFlow.GameOver);
                 Defeated?.Invoke();
-                Debug.Log("Run defeated. Stop Play Mode, or use Start New Run on GameManager to test again.", this);
+                Debug.Log("Run defeated. Retry starts round 1 of this level.", this);
             }
             return true;
         }

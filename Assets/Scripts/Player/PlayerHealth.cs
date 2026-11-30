@@ -56,8 +56,8 @@ namespace ChickenInvader
         public bool TakeDamage(int amount)
         {
             if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
-            if (!isActiveAndEnabled || manager == null || manager.State.IsGameOver ||
-                Time.timeScale == 0f || Time.time < invulnerableUntil) return false;
+            if (!isActiveAndEnabled || manager == null || !manager.AllowsGameplay ||
+                Time.time < invulnerableUntil) return false;
 
             // Set the guard before state events can trigger another collision or damage call.
             invulnerableUntil = Time.time + invulnerabilitySeconds;

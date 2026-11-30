@@ -30,7 +30,7 @@ namespace ChickenInvader
         {
             if (!isActiveAndEnabled || consumed || (health != null && health.IsDead) ||
                 (targetLayers.value & (1 << other.gameObject.layer)) == 0) return;
-            if (GameManager.Instance != null && GameManager.Instance.State.IsGameOver) return;
+            if (GameManager.Instance != null && !GameManager.Instance.AllowsGameplay) return;
             var target = other.GetComponentInParent<IDamageable>();
             if (target == null) return;
 

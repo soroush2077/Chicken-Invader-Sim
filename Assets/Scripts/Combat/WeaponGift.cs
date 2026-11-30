@@ -30,7 +30,7 @@ namespace ChickenInvader
         {
             if (collected || !isActiveAndEnabled || other.GetComponentInParent<PlayerHealth>() == null) return;
             var manager = GameManager.Instance;
-            if (manager == null || manager.State.IsGameOver || Time.timeScale == 0f) return;
+            if (manager == null || !manager.AllowsGameplay) return;
             collected = true;
             manager.UpgradeWeapon();
             Destroy(gameObject);

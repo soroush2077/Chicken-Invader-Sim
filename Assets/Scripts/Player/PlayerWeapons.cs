@@ -29,8 +29,8 @@ namespace ChickenInvader
                 enabled = false;
                 return;
             }
-            fireAction.action.Enable();
-            bombAction.action.Enable();
+            manager.FlowChanged += OnFlowChanged;
+            OnFlowChanged(manager.Flow);
             manager.RunStarted += ResetCooldown;
             ResetCooldown();
         }
@@ -59,12 +59,30 @@ namespace ChickenInvader
         {
             if (fireAction != null && fireAction.action != null) fireAction.action.Disable();
             if (bombAction != null && bombAction.action != null) bombAction.action.Disable();
-            if (manager != null) manager.RunStarted -= ResetCooldown;
+            if (manager != null)
+            {
+                manager.FlowChanged -= OnFlowChanged;
+                manager.RunStarted -= ResetCooldown;
+            }
+        }
+
+        private void OnFlowChanged(GameFlow flow)
+        {
+            if (flow == GameFlow.Playing)
+            {
+                fireAction.action.Enable();
+                bombAction.action.Enable();
+            }
+            else
+            {
+                fireAction.action.Disable();
+                bombAction.action.Disable();
+            }
         }
 
         private void Update()
         {
-            if (manager.State.IsGameOver || Time.timeScale == 0f) return;
+            if (!manager.AllowsGameplay) return;
             if (bombAction.action.WasPressedThisFrame()) UseBomb();
             if ((fireAction.action.IsPressed() || fireAction.action.WasPressedThisFrame()) && Time.time >= nextFireAt)
                 Fire();

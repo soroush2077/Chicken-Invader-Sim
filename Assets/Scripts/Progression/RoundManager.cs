@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ChickenInvader
 {
-    public enum RoundPhase { Stopped, Spawning, Combat, Intermission, AwaitingBoss }
+    public enum RoundPhase { Stopped, Spawning, Combat, Intermission, Boss, Cleared }
 
     public sealed class RoundManager : MonoBehaviour
     {
@@ -15,7 +15,9 @@ namespace ChickenInvader
         [SerializeField] private RoundPhase phase;
         private GameManager manager;
         private Coroutine runner;
-        public event Action<LevelDataSO> ReadyForBoss;
+        public event Action<LevelDataSO> BossDefeated;
+        public event Action<BossController> ActiveBossChanged;
+        public BossController ActiveBoss { get; private set; }
         public RoundPhase Phase => phase;
         public LevelDataSO Level => level;
 
@@ -55,6 +57,8 @@ namespace ChickenInvader
                     throw new InvalidOperationException("Assign Level and active ChickenFormation and AsteroidSpawner components.");
                 if (level.SceneName != gameObject.scene.name)
                     throw new InvalidOperationException($"RoundManager uses {level.name}, whose Scene Name is '{level.SceneName}', but this scene is '{gameObject.scene.name}'. Assign the matching level asset and scene name.");
+                if (level.BossPrefab == null)
+                    throw new InvalidOperationException($"Assign Boss Prefab on {level.name}.");
                 int levelIndex = -1;
                 for (int i = 0; i < manager.LevelCount; i++)
                     if (manager.GetLevel(i) == level) { levelIndex = i; break; }
@@ -82,7 +86,7 @@ namespace ChickenInvader
         {
             while (!manager.State.IsGameOver)
             {
-                manager.SetProgress(levelIndex, roundIndex);
+                manager.BeginRound(levelIndex, roundIndex);
                 RoundEntry round = level.Rounds[roundIndex];
                 Debug.Log($"Level {level.LevelNumber} - Round {roundIndex + 1}/{level.Rounds.Length}: {round.Wave.name}", this);
                 phase = RoundPhase.Spawning;
@@ -101,13 +105,11 @@ namespace ChickenInvader
                 phase = RoundPhase.Intermission;
                 yield return new WaitForSeconds(pickupSeconds);
                 if (manager.State.IsGameOver) yield break;
-                ClearTransientObjects();
+                ClearTransientObjects(keepFood: true);
                 if (next < 0)
                 {
-                    phase = RoundPhase.AwaitingBoss;
                     runner = null;
-                    Debug.Log("All numbered rounds cleared. Awaiting the boss/Stage 1 completion gate.", this);
-                    ReadyForBoss?.Invoke(level);
+                    StartBoss();
                     yield break;
                 }
                 roundIndex = next;
@@ -137,17 +139,63 @@ namespace ChickenInvader
             if (runner != null) StopCoroutine(runner);
             runner = null;
             phase = RoundPhase.Stopped;
+            if (ActiveBoss != null)
+            {
+                ActiveBoss.Defeated -= OnBossDefeated;
+                ActiveBoss.StopFight();
+            }
+            if (!ReferenceEquals(ActiveBoss, null)) SetActiveBoss(null);
             if (chickenFormation != null) chickenFormation.StopFormation();
             if (asteroidSpawner != null) asteroidSpawner.StopWave();
             ClearTransientObjects();
         }
 
-        private void ClearTransientObjects()
+        private void StartBoss()
+        {
+            try
+            {
+                var player = FindAnyObjectByType<PlayerHealth>();
+                if (player == null || player.gameObject.scene != gameObject.scene)
+                    throw new InvalidOperationException("The boss fight needs a player in this scene.");
+                ActiveBoss = Instantiate(level.BossPrefab, transform);
+                ActiveBoss.Defeated += OnBossDefeated;
+                phase = RoundPhase.Boss;
+                ActiveBoss.Begin(Camera.main, player.transform, chickenFormation.EggPool, level.ChickenPrefab);
+                ActiveBossChanged?.Invoke(ActiveBoss);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+                enabled = false;
+            }
+        }
+
+        private void OnBossDefeated(BossController boss)
+        {
+            if (phase != RoundPhase.Boss || boss != ActiveBoss) return;
+            boss.Defeated -= OnBossDefeated;
+            SetActiveBoss(null);
+            phase = RoundPhase.Cleared;
+            ClearTransientObjects();
+            BossDefeated?.Invoke(level);
+        }
+
+        private void SetActiveBoss(BossController boss)
+        {
+            ActiveBoss = boss;
+            ActiveBossChanged?.Invoke(boss);
+        }
+
+        private void ClearTransientObjects(bool keepFood = false)
         {
             foreach (var nuke in FindObjectsByType<NukeProjectile>())
                 if (nuke.gameObject.scene == gameObject.scene) nuke.Cancel();
             foreach (var pool in FindObjectsByType<PrefabPool>())
-                if (pool.gameObject.scene == gameObject.scene) pool.DespawnAll();
+            {
+                if (pool.gameObject.scene != gameObject.scene) continue;
+                if (keepFood && pool.Prefab != null && pool.Prefab.TryGetComponent<FoodPickup>(out _)) continue;
+                pool.DespawnAll();
+            }
             foreach (var gift in FindObjectsByType<WeaponGift>())
             {
                 if (gift.gameObject.scene != gameObject.scene) continue;
@@ -165,6 +213,21 @@ namespace ChickenInvader
         }
 
 #if UNITY_EDITOR
+        [ContextMenu("Test Boss Fight (Play Mode)")]
+        private void TestBossFight()
+        {
+            if (!Application.isPlaying || !isActiveAndEnabled || manager == null || !manager.AllowsGameplay ||
+                manager.CurrentLevel != level || level.BossPrefab == null ||
+                phase == RoundPhase.Cleared)
+            {
+                Debug.LogWarning("Start a live run in this scene with its Boss Prefab assigned before testing the fight.", this);
+                return;
+            }
+            StopRun();
+            manager.SetProgress(manager.State.LevelIndex, level.Rounds.Length - 1);
+            StartBoss();
+        }
+
         [ContextMenu("Check Round Progression Rules")]
         private void CheckRoundRules()
         {

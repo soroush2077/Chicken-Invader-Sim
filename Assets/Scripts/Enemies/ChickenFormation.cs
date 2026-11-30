@@ -8,6 +8,9 @@ namespace ChickenInvader
     public sealed class ChickenFormation : MonoBehaviour
     {
         [SerializeField] private PrefabPool eggPool;
+        [Tooltip("Optional pools for falling food. Each drop chooses one pool at random.")]
+        [SerializeField] private PrefabPool[] foodPools = Array.Empty<PrefabPool>();
+        [SerializeField, Range(0f, 1f)] private float foodDropChance = 0.2f;
 #if UNITY_EDITOR
         [Tooltip("Editor preview only. RoundManager starts the level's configured waves.")]
         [SerializeField] private WaveDataSO previewWave;
@@ -20,6 +23,7 @@ namespace ChickenInvader
         private float swayDistance;
         public bool IsSpawning { get; private set; }
         public int AliveCount => living.Count;
+        internal PrefabPool EggPool => eggPool;
         public bool IsComplete => !IsSpawning && living.Count == 0;
         public float SwayOffset => motionStarted ? CalculateSway(Time.time - motionStartedAt, swayDistance, motionWave.FormationSwayPeriod) : 0f;
 
@@ -49,6 +53,12 @@ namespace ChickenInvader
                 !rigidbody.simulated || rigidbody.constraints.HasFlag(RigidbodyConstraints2D.FreezePositionX) ||
                 rigidbody.constraints.HasFlag(RigidbodyConstraints2D.FreezePositionY))
                 throw new InvalidOperationException("Chicken prefab needs an enabled controller, EggPoint, Health, and a simulated Kinematic Rigidbody2D with position unfrozen.");
+            foreach (var pool in foodPools)
+            {
+                if (pool == null || !pool.isActiveAndEnabled || pool.Prefab == null ||
+                    !pool.Prefab.TryGetComponent<FoodPickup>(out var food) || !food.enabled || !(food.FallSpeed > 0f))
+                    throw new InvalidOperationException("Each Food Pools entry needs an active PrefabPool with a FoodPickup prefab and positive Fall Speed.");
+            }
             IsSpawning = true;
             motionWave = wave;
             motionStarted = false;
@@ -74,6 +84,15 @@ namespace ChickenInvader
         }
 
         private void OnResolved(ChickenController chicken) => living.Remove(chicken);
+
+        internal void TryDropFood(Vector3 position)
+        {
+            if (foodPools.Length == 0 || foodDropChance <= 0f ||
+                (foodDropChance < 1f && UnityEngine.Random.value >= foodDropChance)) return;
+            var pool = foodPools[UnityEngine.Random.Range(0, foodPools.Length)];
+            float speed = pool.Prefab.GetComponent<FoodPickup>().FallSpeed;
+            pool.Spawn(position, Quaternion.identity, Vector2.down * speed);
+        }
 
         private void LateUpdate()
         {

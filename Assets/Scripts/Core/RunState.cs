@@ -12,6 +12,7 @@ namespace ChickenInvader
         [SerializeField] private int score;
         [SerializeField] private int bombs = 2;
         [SerializeField] private int weaponPower = 1;
+        [SerializeField] private int foodProgress;
 
         public int LevelIndex => levelIndex;
         public int RoundIndex => roundIndex;
@@ -19,6 +20,7 @@ namespace ChickenInvader
         public int Score => score;
         public int Bombs => bombs;
         public int WeaponPower => weaponPower;
+        public int FoodProgress => foodProgress;
         public bool IsGameOver => lives == 0;
 
         public event Action Changed;
@@ -31,6 +33,30 @@ namespace ChickenInvader
             score = 0;
             bombs = 2;
             weaponPower = 1;
+            foodProgress = 0;
+            Changed?.Invoke();
+        }
+
+        internal SaveData CaptureCheckpoint() => new SaveData
+        {
+            levelIndex = levelIndex,
+            roundIndex = roundIndex,
+            score = score,
+            lives = lives,
+            bombs = bombs,
+            weaponPower = weaponPower,
+            foodProgress = foodProgress
+        };
+
+        internal void RestoreCheckpoint(SaveData data)
+        {
+            levelIndex = data.levelIndex;
+            roundIndex = data.roundIndex;
+            score = data.score;
+            lives = data.lives;
+            bombs = data.bombs;
+            weaponPower = data.weaponPower;
+            foodProgress = data.foodProgress;
             Changed?.Invoke();
         }
 
@@ -59,6 +85,24 @@ namespace ChickenInvader
             weaponPower = Mathf.Max(1, weaponPower - 1);
             Changed?.Invoke();
             return true;
+        }
+
+        internal void CollectFood(int points, int progress, int threshold)
+        {
+            if (points < 0) throw new ArgumentOutOfRangeException(nameof(points));
+            if (progress < 1) throw new ArgumentOutOfRangeException(nameof(progress));
+            if (threshold < 1) throw new ArgumentOutOfRangeException(nameof(threshold));
+            if (IsGameOver) return;
+
+            int newScore = checked(score + points);
+            if (progress >= threshold - foodProgress)
+            {
+                bombs = checked(bombs + 1);
+                foodProgress = 0;
+            }
+            else foodProgress += progress;
+            score = newScore;
+            Changed?.Invoke();
         }
 
         internal bool UpgradeWeapon()

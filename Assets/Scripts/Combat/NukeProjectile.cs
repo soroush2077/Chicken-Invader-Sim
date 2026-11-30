@@ -40,7 +40,7 @@ namespace ChickenInvader
                 Cancel();
                 return;
             }
-            if (Time.timeScale == 0f) return;
+            if (!manager.AllowsGameplay) return;
             transform.position = Vector3.MoveTowards(transform.position, destination, travelSpeed * Time.deltaTime);
             if (transform.position == destination) Detonate();
         }

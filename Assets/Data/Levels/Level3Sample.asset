@@ -17,6 +17,7 @@ MonoBehaviour:
   Theme: Earth Orbit
   Music: {fileID: 0}
   ChickenPrefab: {fileID: 7468790267804440074, guid: f7c81d791d4467e47a0f0b78e8eb6a8a, type: 3}
+  BossPrefab: {fileID: 8488655904467147872, guid: a06e39a94ad64f947ac4d603d622eff9, type: 3}
   Rounds:
   - Wave: {fileID: 11400000, guid: c2ba205fe614a9c4ab0d20c5b5343a34, type: 2}
   - Wave: {fileID: 11400000, guid: 54b0beb8b46ab7544af4bb68491b5564, type: 2}

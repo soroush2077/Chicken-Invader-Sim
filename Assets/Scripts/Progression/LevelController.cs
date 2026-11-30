@@ -8,14 +8,11 @@ namespace ChickenInvader
     [RequireComponent(typeof(RoundManager))]
     public sealed class LevelController : MonoBehaviour
     {
-        [Tooltip("Stage 1 only: finish after the last wave. Disable when implementing bosses in B1.")]
-        [SerializeField] private bool stage1BossBypass = true;
         [SerializeField, Min(0f)] private float transitionDelay = 1.5f;
         private RoundManager rounds;
         private GameManager manager;
         private Coroutine transition;
         private bool completing;
-        private float previousTimeScale;
 
         private void Awake() => rounds = GetComponent<RoundManager>();
 
@@ -28,66 +25,42 @@ namespace ChickenInvader
                 enabled = false;
                 return;
             }
-            rounds.ReadyForBoss += OnReadyForBoss;
+            rounds.BossDefeated += OnBossDefeated;
             manager.RunStarted += ResetCompletion;
         }
 
         private void OnDisable()
         {
-            rounds.ReadyForBoss -= OnReadyForBoss;
+            rounds.BossDefeated -= OnBossDefeated;
             if (manager != null) manager.RunStarted -= ResetCompletion;
-            if (transition != null)
-            {
-                StopCoroutine(transition);
-                if (manager == null || !manager.IsLoading) Time.timeScale = previousTimeScale;
-                transition = null;
-            }
+            ResetCompletion();
         }
 
-        private void OnReadyForBoss(LevelDataSO level)
+        private void OnBossDefeated(LevelDataSO level)
         {
-            // shortcut: skip the boss for Stage 1; B1 calls CompleteLevel after actual boss defeat.
-            if (stage1BossBypass) CompleteLevel();
-        }
-
-#if UNITY_EDITOR
-        [ContextMenu("Complete Level (At Boss Gate)")]
-#endif
-        public void CompleteLevel()
-        {
-            if (!Application.isPlaying || manager == null || completing || manager.IsLoading || manager.State.IsGameOver) return;
-            if (rounds.Phase != RoundPhase.AwaitingBoss || manager.CurrentLevel != rounds.Level)
-            {
-                Debug.LogWarning("Finish this level's configured rounds before completing it.", this);
-                return;
-            }
+            if (!Application.isPlaying || manager == null || completing || !manager.AllowsGameplay) return;
+            if (rounds.Phase != RoundPhase.Cleared || manager.CurrentLevel != level) return;
             completing = true;
-            transition = StartCoroutine(FinishLevel());
+            int next = GameManager.NextLevelIndex(manager.State.LevelIndex, manager.LevelCount);
+            try { manager.SaveAfterLevel(next); }
+            catch (Exception exception) { Debug.LogException(exception, this); }
+            manager.ShowLevelResult(next < 0);
+            if (next >= 0) transition = StartCoroutine(FinishLevel(next));
         }
 
-        private IEnumerator FinishLevel()
+        private IEnumerator FinishLevel(int next)
         {
-            previousTimeScale = Time.timeScale;
-            Time.timeScale = 0f;
-            Debug.Log($"Level {rounds.Level.LevelNumber} cleared. Stage 1 boss bypass: {stage1BossBypass}.", this);
             yield return new WaitForSecondsRealtime(transitionDelay);
+            transition = null;
             try
             {
-                int next = GameManager.NextLevelIndex(manager.State.LevelIndex, manager.LevelCount);
-                if (next >= 0) manager.LoadLevel(next);
-                else
-                {
-                    Time.timeScale = 0f;
-                    Debug.Log($"Stage 1 campaign complete. Score: {manager.State.Score}. Stop Play Mode to finish this prototype run.", this);
-                }
+                manager.LoadLevel(next);
             }
             catch (Exception exception)
             {
-                Time.timeScale = previousTimeScale;
-                completing = false;
                 Debug.LogException(exception, this);
+                manager.ReturnToMenu();
             }
-            transition = null;
         }
 
         private void ResetCompletion()

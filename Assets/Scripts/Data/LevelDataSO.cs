@@ -18,6 +18,8 @@ namespace ChickenInvader
         public AudioClip Music;
         [Tooltip("Required chicken prefab for this level's chicken rounds. Health is configured on the prefab.")]
         public GameObject ChickenPrefab;
+        [Tooltip("Boss that enters after the final numbered round's wave.")]
+        public BossController BossPrefab;
         public RoundEntry[] Rounds = Array.Empty<RoundEntry>();
     }
 }
