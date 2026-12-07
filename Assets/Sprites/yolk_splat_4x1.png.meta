@@ -14,36 +14,6 @@ TextureImporter:
   - first:
       213: -3562981145017788541
     second: yolk_splat_4x1_3
-  - first:
-      213: 7809062695701979553
-    second: yolk_splat_4x1_4
-  - first:
-      213: -3078199240034635768
-    second: yolk_splat_4x1_5
-  - first:
-      213: -5010761922973879714
-    second: yolk_splat_4x1_6
-  - first:
-      213: 2947592779884193029
-    second: yolk_splat_4x1_7
-  - first:
-      213: 9035627696133539913
-    second: yolk_splat_4x1_8
-  - first:
-      213: 8464755293642471256
-    second: yolk_splat_4x1_9
-  - first:
-      213: -63077017765623723
-    second: yolk_splat_4x1_10
-  - first:
-      213: -9185917068557185462
-    second: yolk_splat_4x1_11
-  - first:
-      213: -2697843974235339642
-    second: yolk_splat_4x1_12
-  - first:
-      213: -6820932040643882671
-    second: yolk_splat_4x1_13
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -87,12 +57,12 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -157,12 +127,12 @@ TextureImporter:
       name: yolk_splat_4x1_0
       rect:
         serializedVersion: 2
-        x: 13
-        y: 22
-        width: 230
-        height: 209
+        x: 0
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -179,12 +149,12 @@ TextureImporter:
       name: yolk_splat_4x1_1
       rect:
         serializedVersion: 2
-        x: 84
-        y: 222
-        width: 18
-        height: 19
+        x: 256
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -201,12 +171,12 @@ TextureImporter:
       name: yolk_splat_4x1_2
       rect:
         serializedVersion: 2
-        x: 278
-        y: 23
-        width: 223
-        height: 204
+        x: 512
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -223,12 +193,12 @@ TextureImporter:
       name: yolk_splat_4x1_3
       rect:
         serializedVersion: 2
-        x: 531
-        y: 13
-        width: 202
-        height: 223
+        x: 768
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -237,226 +207,6 @@ TextureImporter:
       bones: []
       spriteID: 387dccda68fbd8ec0800000000000000
       internalID: -3562981145017788541
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_4
-      rect:
-        serializedVersion: 2
-        x: 764
-        y: 10
-        width: 248
-        height: 221
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1a12216c52d5f5c60800000000000000
-      internalID: 7809062695701979553
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_5
-      rect:
-        serializedVersion: 2
-        x: 945
-        y: 225
-        width: 20
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 800bbd5a91a0845d0800000000000000
-      internalID: -3078199240034635768
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_6
-      rect:
-        serializedVersion: 2
-        x: 735
-        y: 180
-        width: 15
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e52b6174492367ab0800000000000000
-      internalID: -5010761922973879714
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_7
-      rect:
-        serializedVersion: 2
-        x: 270
-        y: 161
-        width: 15
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 505e08b2404f7e820800000000000000
-      internalID: 2947592779884193029
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_8
-      rect:
-        serializedVersion: 2
-        x: 518
-        y: 155
-        width: 16
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 94888be448ff46d70800000000000000
-      internalID: 9035627696133539913
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_9
-      rect:
-        serializedVersion: 2
-        x: 740
-        y: 144
-        width: 19
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 857ba24671ad87570800000000000000
-      internalID: 8464755293642471256
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_10
-      rect:
-        serializedVersion: 2
-        x: 261
-        y: 105
-        width: 17
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 558c69a59c7ef1ff0800000000000000
-      internalID: -63077017765623723
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_11
-      rect:
-        serializedVersion: 2
-        x: 275
-        y: 69
-        width: 22
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a4e83706811158080800000000000000
-      internalID: -9185917068557185462
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_12
-      rect:
-        serializedVersion: 2
-        x: 734
-        y: 66
-        width: 22
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 684464003355f8ad0800000000000000
-      internalID: -2697843974235339642
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: yolk_splat_4x1_13
-      rect:
-        serializedVersion: 2
-        x: 397
-        y: 2
-        width: 28
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1515758a27e2751a0800000000000000
-      internalID: -6820932040643882671
       vertices: []
       indices: 
       edges: []
@@ -477,18 +227,8 @@ TextureImporter:
     nameFileIdTable:
       yolk_splat_4x1_0: 2133597812323463718
       yolk_splat_4x1_1: -6043957236992700896
-      yolk_splat_4x1_10: -63077017765623723
-      yolk_splat_4x1_11: -9185917068557185462
-      yolk_splat_4x1_12: -2697843974235339642
-      yolk_splat_4x1_13: -6820932040643882671
       yolk_splat_4x1_2: -9086593251068189420
       yolk_splat_4x1_3: -3562981145017788541
-      yolk_splat_4x1_4: 7809062695701979553
-      yolk_splat_4x1_5: -3078199240034635768
-      yolk_splat_4x1_6: -5010761922973879714
-      yolk_splat_4x1_7: 2947592779884193029
-      yolk_splat_4x1_8: 9035627696133539913
-      yolk_splat_4x1_9: 8464755293642471256
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

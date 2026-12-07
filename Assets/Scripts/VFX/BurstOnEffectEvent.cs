@@ -7,10 +7,14 @@ namespace ChickenInvader
     {
         [SerializeField] private ParticleSystem effectPrefab;
         [SerializeField, Min(0f)] private float shakeStrength;
+        [SerializeField] private Sprite[] eggBreakFrames;
+        [SerializeField] private Sprite shockwaveRing;
+        [SerializeField] private Sprite shockwaveGlow;
         private Health health;
         private ContactDamage contact;
         private NukeProjectile nuke;
         private SceneVfx sceneVfx;
+        private bool played;
 
         private void Awake()
         {
@@ -21,6 +25,7 @@ namespace ChickenInvader
 
         private void OnEnable()
         {
+            played = false;
             if (health != null) health.Died += PlayEffect;
             if (contact != null) contact.Consumed += PlayEffect;
             if (nuke != null) nuke.Detonated += PlayEffect;
@@ -35,9 +40,22 @@ namespace ChickenInvader
 
         private void PlayEffect()
         {
-            if (sceneVfx == null) sceneVfx = FindAnyObjectByType<SceneVfx>();
-            if (sceneVfx != null && sceneVfx.gameObject.scene == gameObject.scene)
-                sceneVfx.Play(effectPrefab, transform.position, shakeStrength);
+            if (played) return;
+            played = true;
+            if (sceneVfx == null || sceneVfx.gameObject.scene != gameObject.scene)
+            {
+                sceneVfx = null;
+                foreach (var candidate in FindObjectsByType<SceneVfx>())
+                {
+                    if (candidate.gameObject.scene != gameObject.scene) continue;
+                    sceneVfx = candidate;
+                    break;
+                }
+            }
+            if (sceneVfx == null) return;
+            sceneVfx.Play(effectPrefab, transform.position, shakeStrength);
+            if (nuke != null) sceneVfx.PlayNukeShockwave(shockwaveRing, shockwaveGlow, transform.position);
+            else sceneVfx.PlayEggBreak(eggBreakFrames, transform.position);
         }
     }
 }

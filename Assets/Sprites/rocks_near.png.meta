@@ -1,46 +1,7 @@
 fileFormatVersion: 2
 guid: b02e548ce6a53bb41b6e308cd25dab22
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 6719047550081014142
-    second: rocks_near_0
-  - first:
-      213: 2928703424838208967
-    second: rocks_near_1
-  - first:
-      213: 9051408364071959915
-    second: rocks_near_2
-  - first:
-      213: -5794665828352111039
-    second: rocks_near_3
-  - first:
-      213: -7140808683937829495
-    second: rocks_near_4
-  - first:
-      213: 1995438787410678037
-    second: rocks_near_5
-  - first:
-      213: -420982380165727376
-    second: rocks_near_6
-  - first:
-      213: -7170573466088991584
-    second: rocks_near_7
-  - first:
-      213: -5393781769156648417
-    second: rocks_near_8
-  - first:
-      213: 606847654876872020
-    second: rocks_near_9
-  - first:
-      213: -1511177406269150600
-    second: rocks_near_10
-  - first:
-      213: -1587186485289948707
-    second: rocks_near_11
-  - first:
-      213: -5838816548184189777
-    second: rocks_near_12
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -82,14 +43,14 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -149,298 +110,12 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites:
-    - serializedVersion: 2
-      name: rocks_near_0
-      rect:
-        serializedVersion: 2
-        x: 313
-        y: 934
-        width: 75
-        height: 82
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e799983d52ade3d50800000000000000
-      internalID: 6719047550081014142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_1
-      rect:
-        serializedVersion: 2
-        x: 401
-        y: 895
-        width: 64
-        height: 71
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7cd83f97f38d4a820800000000000000
-      internalID: 2928703424838208967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_2
-      rect:
-        serializedVersion: 2
-        x: 404
-        y: 828
-        width: 63
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b6d328163ff0d9d70800000000000000
-      internalID: 9051408364071959915
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_3
-      rect:
-        serializedVersion: 2
-        x: 27
-        y: 605
-        width: 65
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 14e4afc6126359fa0800000000000000
-      internalID: -5794665828352111039
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_4
-      rect:
-        serializedVersion: 2
-        x: 438
-        y: 617
-        width: 65
-        height: 53
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 98d6cd8e550c6ec90800000000000000
-      internalID: -7140808683937829495
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_5
-      rect:
-        serializedVersion: 2
-        x: 903
-        y: 565
-        width: 81
-        height: 70
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 51156ae310931bb10800000000000000
-      internalID: 1995438787410678037
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_6
-      rect:
-        serializedVersion: 2
-        x: 900
-        y: 368
-        width: 82
-        height: 90
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 07bf58571ce582af0800000000000000
-      internalID: -420982380165727376
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_7
-      rect:
-        serializedVersion: 2
-        x: 685
-        y: 244
-        width: 67
-        height: 68
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0a49ce58c610d7c90800000000000000
-      internalID: -7170573466088991584
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_8
-      rect:
-        serializedVersion: 2
-        x: 96
-        y: 41
-        width: 80
-        height: 76
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f12a075fe007525b0800000000000000
-      internalID: -5393781769156648417
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_9
-      rect:
-        serializedVersion: 2
-        x: 483
-        y: 71
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 45df6b51ab4fb6800800000000000000
-      internalID: 606847654876872020
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_10
-      rect:
-        serializedVersion: 2
-        x: 569
-        y: 71
-        width: 49
-        height: 72
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 87a2bb2d728370be0800000000000000
-      internalID: -1511177406269150600
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_11
-      rect:
-        serializedVersion: 2
-        x: 707
-        y: 110
-        width: 71
-        height: 91
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dd9edf70d4e29f9e0800000000000000
-      internalID: -1587186485289948707
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rocks_near_12
-      rect:
-        serializedVersion: 2
-        x: 873
-        y: 46
-        width: 63
-        height: 67
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fa41fc8e84b58fea0800000000000000
-      internalID: -5838816548184189777
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
+    sprites: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -449,20 +124,7 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable:
-      rocks_near_0: 6719047550081014142
-      rocks_near_1: 2928703424838208967
-      rocks_near_10: -1511177406269150600
-      rocks_near_11: -1587186485289948707
-      rocks_near_12: -5838816548184189777
-      rocks_near_2: 9051408364071959915
-      rocks_near_3: -5794665828352111039
-      rocks_near_4: -7140808683937829495
-      rocks_near_5: 1995438787410678037
-      rocks_near_6: -420982380165727376
-      rocks_near_7: -7170573466088991584
-      rocks_near_8: -5393781769156648417
-      rocks_near_9: 606847654876872020
+    nameFileIdTable: {}
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

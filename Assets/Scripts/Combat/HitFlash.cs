@@ -7,7 +7,7 @@ namespace ChickenInvader
     public sealed class HitFlash : MonoBehaviour
     {
         [SerializeField, Min(0.01f)] private float duration = 0.12f;
-        [SerializeField] private Color flashTint = new Color(1f, 0.25f, 0.25f, 0.4f);
+        [SerializeField, ColorUsage(false)] private Color flashTint = new Color(1f, 0.25f, 0.25f);
         [SerializeField] private Material whiteFlashMaterial;
         private Health health;
         private SpriteRenderer[] visuals;
@@ -46,7 +46,7 @@ namespace ChickenInvader
             for (int i = 0; i < visuals.Length; i++)
             {
                 if (whiteFlashMaterial != null) visuals[i].sharedMaterial = whiteFlashMaterial;
-                else visuals[i].color = new Color(flashTint.r, flashTint.g, flashTint.b, normalColors[i].a * flashTint.a);
+                else visuals[i].color = new Color(flashTint.r, flashTint.g, flashTint.b, normalColors[i].a);
             }
         }
 
@@ -79,7 +79,7 @@ namespace ChickenInvader
             for (int i = 0; i < visuals.Length; i++)
                 Debug.Assert(whiteFlashMaterial != null
                     ? visuals[i].sharedMaterial == whiteFlashMaterial
-                    : Mathf.Approximately(visuals[i].color.a, normalColors[i].a * flashTint.a));
+                    : Mathf.Approximately(visuals[i].color.a, normalColors[i].a));
             RestoreColors();
             Debug.Assert(flashUntil == 0f);
             for (int i = 0; i < visuals.Length; i++)
