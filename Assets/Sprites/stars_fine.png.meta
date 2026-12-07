@@ -1,0 +1,1406 @@
+fileFormatVersion: 2
+guid: 4d1247f50e47d7446918b1ace3182b78
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7048412857354312649
+    second: stars_fine_0
+  - first:
+      213: -3918450194865254763
+    second: stars_fine_1
+  - first:
+      213: 8618524162009195928
+    second: stars_fine_2
+  - first:
+      213: 760169551128073220
+    second: stars_fine_3
+  - first:
+      213: 3564407028257951452
+    second: stars_fine_4
+  - first:
+      213: 2519417447571891661
+    second: stars_fine_5
+  - first:
+      213: -5622665688211770542
+    second: stars_fine_6
+  - first:
+      213: -9171780174322877156
+    second: stars_fine_7
+  - first:
+      213: -8618166551653138900
+    second: stars_fine_8
+  - first:
+      213: -6939191484306582390
+    second: stars_fine_9
+  - first:
+      213: -5810101702505793251
+    second: stars_fine_10
+  - first:
+      213: -1743563131349928445
+    second: stars_fine_11
+  - first:
+      213: 1417479075888610850
+    second: stars_fine_12
+  - first:
+      213: -7050207934235816883
+    second: stars_fine_13
+  - first:
+      213: -7762145454434587252
+    second: stars_fine_14
+  - first:
+      213: 3367431348515549658
+    second: stars_fine_15
+  - first:
+      213: -95330115754890899
+    second: stars_fine_16
+  - first:
+      213: -7900869100630278018
+    second: stars_fine_17
+  - first:
+      213: -5369260599957749623
+    second: stars_fine_18
+  - first:
+      213: 877334691190325677
+    second: stars_fine_19
+  - first:
+      213: 1361490830879777703
+    second: stars_fine_20
+  - first:
+      213: -5009297079651439495
+    second: stars_fine_21
+  - first:
+      213: 3126384334260343362
+    second: stars_fine_22
+  - first:
+      213: 1826375160522568128
+    second: stars_fine_23
+  - first:
+      213: 5201506744867766348
+    second: stars_fine_24
+  - first:
+      213: 1346772179643604764
+    second: stars_fine_25
+  - first:
+      213: 7295138625005926026
+    second: stars_fine_26
+  - first:
+      213: 8128831295555678763
+    second: stars_fine_27
+  - first:
+      213: 1572256357125494296
+    second: stars_fine_28
+  - first:
+      213: 4467300532859917861
+    second: stars_fine_29
+  - first:
+      213: 7802430276050271255
+    second: stars_fine_30
+  - first:
+      213: -14149808782352345
+    second: stars_fine_31
+  - first:
+      213: -8584399225050888977
+    second: stars_fine_32
+  - first:
+      213: -5252581885101222209
+    second: stars_fine_33
+  - first:
+      213: 3836778994843139321
+    second: stars_fine_34
+  - first:
+      213: 2149347382405187787
+    second: stars_fine_35
+  - first:
+      213: -3181684676876133674
+    second: stars_fine_36
+  - first:
+      213: -8113369710005075086
+    second: stars_fine_37
+  - first:
+      213: -1401431456157515870
+    second: stars_fine_38
+  - first:
+      213: 6359249310100192067
+    second: stars_fine_39
+  - first:
+      213: -3069006253989193112
+    second: stars_fine_40
+  - first:
+      213: 588289327336671233
+    second: stars_fine_41
+  - first:
+      213: -1280397595644935958
+    second: stars_fine_42
+  - first:
+      213: -8061732495703849194
+    second: stars_fine_43
+  - first:
+      213: -4565578186307085349
+    second: stars_fine_44
+  - first:
+      213: 2807266678028219374
+    second: stars_fine_45
+  - first:
+      213: 748475717330926075
+    second: stars_fine_46
+  - first:
+      213: -6632423632026362777
+    second: stars_fine_47
+  - first:
+      213: -5086704026135746374
+    second: stars_fine_48
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stars_fine_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 539
+        width: 263
+        height: 453
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb56e0562ef0d160800000000000000
+      internalID: 7048412857354312649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 716
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e0ff00f4ede99c0800000000000000
+      internalID: -3918450194865254763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_2
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 1
+        width: 768
+        height: 1014
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895edacff062b9770800000000000000
+      internalID: 8618524162009195928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_3
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 771
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4049e00ed2aac8a00800000000000000
+      internalID: 760169551128073220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_4
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 873
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde8832ae41577130800000000000000
+      internalID: 3564407028257951452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_5
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 497
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5a173f1d4c6f220800000000000000
+      internalID: 2519417447571891661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_6
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 555
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2533c53c85748f1b0800000000000000
+      internalID: -5622665688211770542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_7
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 672
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1db38f868a47b080800000000000000
+      internalID: -9171780174322877156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_8
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 626
+        width: 47
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ebf89ae2f166880800000000000000
+      internalID: -8618166551653138900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_9
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 587
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a849d754c1a03bf90800000000000000
+      internalID: -6939191484306582390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_10
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 583
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19ff39e84f5e5fa0800000000000000
+      internalID: -5810101702505793251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_11
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 829
+        width: 170
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3067b60e19e9dc7e0800000000000000
+      internalID: -1743563131349928445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_12
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 811
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22eb3ea95b5eba310800000000000000
+      internalID: 1417479075888610850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_13
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 573
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ccb37cc31a82e90800000000000000
+      internalID: -7050207934235816883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_14
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 780
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d6385b5d1574490800000000000000
+      internalID: -7762145454434587252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_15
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 516
+        width: 322
+        height: 508
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1b8c558f48bbe20800000000000000
+      internalID: 3367431348515549658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_16
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 630
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d69680ac3c15daef0800000000000000
+      internalID: -95330115754890899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_17
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 708
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e708210e9697a5290800000000000000
+      internalID: -7900869100630278018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_18
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 457
+        width: 56
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98084019eed8c75b0800000000000000
+      internalID: -5369260599957749623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_19
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 544
+        width: 19
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1c689d04bec2c00800000000000000
+      internalID: 877334691190325677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_20
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 1007
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a36a8b72bcf4e210800000000000000
+      internalID: 1361490830879777703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 488
+        width: 32
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c69f0b8d66b7ab0800000000000000
+      internalID: -5009297079651439495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_22
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 498
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2421feadcf5236b20800000000000000
+      internalID: 3126384334260343362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 52
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c17b8d2886985910800000000000000
+      internalID: 1826375160522568128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_24
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 406
+        width: 11
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4044a063d67f2840800000000000000
+      internalID: 5201506744867766348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_25
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 399
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f19017922b0b210800000000000000
+      internalID: 1346772179643604764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_26
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 469
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86b5ba9de98d3560800000000000000
+      internalID: 7295138625005926026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_27
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 464
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22bca2bef86fc070800000000000000
+      internalID: 8128831295555678763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_28
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 409
+        width: 43
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 816905e93d6c1d510800000000000000
+      internalID: 1572256357125494296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_29
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 402
+        width: 52
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52657067a2a0ffd30800000000000000
+      internalID: 4467300532859917861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_30
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 379
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71cbabc3ffcc74c60800000000000000
+      internalID: 7802430276050271255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_31
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 302
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72063e9e2dabdcff0800000000000000
+      internalID: -14149808782352345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_32
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 337
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe404bc03661ed880800000000000000
+      internalID: -8584399225050888977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_33
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 303
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb6d3e8da941b17b0800000000000000
+      internalID: -5252581885101222209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_34
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 298
+        width: 134
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fc3e4dea2afe3530800000000000000
+      internalID: 3836778994843139321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_35
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 236
+        width: 38
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc84d2b7e0404dd10800000000000000
+      internalID: 2149347382405187787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_36
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 268
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da9e77c4a268d3d0800000000000000
+      internalID: -3181684676876133674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_37
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 223
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273cbb73c35876f80800000000000000
+      internalID: -8113369710005075086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_38
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 213
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af3ca6048d1d8ce0800000000000000
+      internalID: -1401431456157515870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_39
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 190
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b7ba60e87904850800000000000000
+      internalID: 6359249310100192067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_40
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 123
+        width: 134
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a95818213b865d0800000000000000
+      internalID: -3069006253989193112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_41
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 173
+        width: 24
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1084e0db6060a2800800000000000000
+      internalID: 588289327336671233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_42
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 169
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0c15cab2d1b3ee0800000000000000
+      internalID: -1280397595644935958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_43
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 165
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617495f0209fe1090800000000000000
+      internalID: -8061732495703849194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_44
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 149
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbd4ea34dec3a0c0800000000000000
+      internalID: -4565578186307085349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_45
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3b9ad8b2a65f620800000000000000
+      internalID: 2807266678028219374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_46
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 48
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9f38603be136a00800000000000000
+      internalID: 748475717330926075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_47
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 23
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c9925c8d5e4f3a0800000000000000
+      internalID: -6632423632026362777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stars_fine_48
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 20
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab821a483a56869b0800000000000000
+      internalID: -5086704026135746374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      stars_fine_0: 7048412857354312649
+      stars_fine_1: -3918450194865254763
+      stars_fine_10: -5810101702505793251
+      stars_fine_11: -1743563131349928445
+      stars_fine_12: 1417479075888610850
+      stars_fine_13: -7050207934235816883
+      stars_fine_14: -7762145454434587252
+      stars_fine_15: 3367431348515549658
+      stars_fine_16: -95330115754890899
+      stars_fine_17: -7900869100630278018
+      stars_fine_18: -5369260599957749623
+      stars_fine_19: 877334691190325677
+      stars_fine_2: 8618524162009195928
+      stars_fine_20: 1361490830879777703
+      stars_fine_21: -5009297079651439495
+      stars_fine_22: 3126384334260343362
+      stars_fine_23: 1826375160522568128
+      stars_fine_24: 5201506744867766348
+      stars_fine_25: 1346772179643604764
+      stars_fine_26: 7295138625005926026
+      stars_fine_27: 8128831295555678763
+      stars_fine_28: 1572256357125494296
+      stars_fine_29: 4467300532859917861
+      stars_fine_3: 760169551128073220
+      stars_fine_30: 7802430276050271255
+      stars_fine_31: -14149808782352345
+      stars_fine_32: -8584399225050888977
+      stars_fine_33: -5252581885101222209
+      stars_fine_34: 3836778994843139321
+      stars_fine_35: 2149347382405187787
+      stars_fine_36: -3181684676876133674
+      stars_fine_37: -8113369710005075086
+      stars_fine_38: -1401431456157515870
+      stars_fine_39: 6359249310100192067
+      stars_fine_4: 3564407028257951452
+      stars_fine_40: -3069006253989193112
+      stars_fine_41: 588289327336671233
+      stars_fine_42: -1280397595644935958
+      stars_fine_43: -8061732495703849194
+      stars_fine_44: -4565578186307085349
+      stars_fine_45: 2807266678028219374
+      stars_fine_46: 748475717330926075
+      stars_fine_47: -6632423632026362777
+      stars_fine_48: -5086704026135746374
+      stars_fine_5: 2519417447571891661
+      stars_fine_6: -5622665688211770542
+      stars_fine_7: -9171780174322877156
+      stars_fine_8: -8618166551653138900
+      stars_fine_9: -6939191484306582390
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

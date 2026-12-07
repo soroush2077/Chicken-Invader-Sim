@@ -1,0 +1,1276 @@
+fileFormatVersion: 2
+guid: 6abf7f59b4776eb4983691b3b241adc7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3700715481179018456
+    second: rocks_far_0
+  - first:
+      213: 5692321790276207127
+    second: rocks_far_1
+  - first:
+      213: 4511918026120227674
+    second: rocks_far_2
+  - first:
+      213: 790785908038991364
+    second: rocks_far_3
+  - first:
+      213: -4856982023081934961
+    second: rocks_far_4
+  - first:
+      213: 1316893734450987145
+    second: rocks_far_5
+  - first:
+      213: -4183511202773163140
+    second: rocks_far_6
+  - first:
+      213: -1542238704339111224
+    second: rocks_far_7
+  - first:
+      213: -5744673922514314412
+    second: rocks_far_8
+  - first:
+      213: -3226621319924247946
+    second: rocks_far_9
+  - first:
+      213: -347385040234098367
+    second: rocks_far_10
+  - first:
+      213: -6587722604005391635
+    second: rocks_far_11
+  - first:
+      213: -5329929269033364694
+    second: rocks_far_12
+  - first:
+      213: -7685591790757161939
+    second: rocks_far_13
+  - first:
+      213: 1072605060668897928
+    second: rocks_far_14
+  - first:
+      213: 3496039994366872697
+    second: rocks_far_15
+  - first:
+      213: 6584065093602211504
+    second: rocks_far_16
+  - first:
+      213: 4640178251126308055
+    second: rocks_far_17
+  - first:
+      213: -4277698498373973360
+    second: rocks_far_18
+  - first:
+      213: -4714003564509918122
+    second: rocks_far_19
+  - first:
+      213: 7923066665962879555
+    second: rocks_far_20
+  - first:
+      213: -8744139702737183449
+    second: rocks_far_21
+  - first:
+      213: -866867653406624699
+    second: rocks_far_22
+  - first:
+      213: -930379355927933719
+    second: rocks_far_23
+  - first:
+      213: -3410064628374917347
+    second: rocks_far_24
+  - first:
+      213: -8432146845691302017
+    second: rocks_far_25
+  - first:
+      213: 8260055203063915670
+    second: rocks_far_26
+  - first:
+      213: -3775826184157470300
+    second: rocks_far_27
+  - first:
+      213: 8423086274460220536
+    second: rocks_far_28
+  - first:
+      213: 3065481436033132800
+    second: rocks_far_29
+  - first:
+      213: -5488736238096916662
+    second: rocks_far_30
+  - first:
+      213: 7307845988370862206
+    second: rocks_far_31
+  - first:
+      213: 3120809494840183772
+    second: rocks_far_32
+  - first:
+      213: -5962061443930462893
+    second: rocks_far_33
+  - first:
+      213: -362964678127911355
+    second: rocks_far_34
+  - first:
+      213: 8857239640666975580
+    second: rocks_far_35
+  - first:
+      213: 2356217613305655359
+    second: rocks_far_36
+  - first:
+      213: 6229705259079559785
+    second: rocks_far_37
+  - first:
+      213: 5417773280242604531
+    second: rocks_far_38
+  - first:
+      213: -3662289074483160514
+    second: rocks_far_39
+  - first:
+      213: 6143013195860709352
+    second: rocks_far_40
+  - first:
+      213: -8228457819257788523
+    second: rocks_far_41
+  - first:
+      213: 8063760719419332846
+    second: rocks_far_42
+  - first:
+      213: 8191150631578906447
+    second: rocks_far_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rocks_far_0
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 957
+        width: 81
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4d6767f159b5330800000000000000
+      internalID: 3700715481179018456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_1
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1002
+        width: 54
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71201a052803ffe40800000000000000
+      internalID: 5692321790276207127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_2
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 947
+        width: 36
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5be3922a8d8d9e30800000000000000
+      internalID: 4511918026120227674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_3
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 947
+        width: 33
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e7c06f79f69fa00800000000000000
+      internalID: 790785908038991364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_4
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 884
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f3eb95598889cb0800000000000000
+      internalID: -4856982023081934961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_5
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 892
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98083e0dfdb864210800000000000000
+      internalID: 1316893734450987145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_6
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 888
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73a6dce9be21f5c0800000000000000
+      internalID: -4183511202773163140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 809
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2320dc11ed89ae0800000000000000
+      internalID: -1542238704339111224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_8
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 814
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45b951a0181d640b0800000000000000
+      internalID: -5744673922514314412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_9
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 790
+        width: 41
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6729631410db833d0800000000000000
+      internalID: -3226621319924247946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_10
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 830
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 141df8c7527dd2bf0800000000000000
+      internalID: -347385040234098367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_11
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 810
+        width: 37
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de28275e135b394a0800000000000000
+      internalID: -6587722604005391635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_12
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 751
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a231f49a1994806b0800000000000000
+      internalID: -5329929269033364694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_13
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 695
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24d24f7cfa475590800000000000000
+      internalID: -7685591790757161939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_14
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 696
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ab479ae98a2ee00800000000000000
+      internalID: 1072605060668897928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_15
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 699
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ccbc02add648030800000000000000
+      internalID: 3496039994366872697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_16
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 661
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6753a915c4f5b50800000000000000
+      internalID: 6584065093602211504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_17
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 668
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc70e0e889356040800000000000000
+      internalID: 4640178251126308055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_18
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 634
+        width: 48
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a823441ef82a4c0800000000000000
+      internalID: -4277698498373973360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_19
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 582
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c0673ebbe749eb0800000000000000
+      internalID: -4714003564509918122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_20
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 592
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ab47c872364fd60800000000000000
+      internalID: 7923066665962879555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_21
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 527
+        width: 40
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72dd5ffc44396a680800000000000000
+      internalID: -8744139702737183449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_22
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 546
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544fb6b467448f3f0800000000000000
+      internalID: -866867653406624699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_23
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 504
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ec0f87b7e0a613f0800000000000000
+      internalID: -930379355927933719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_24
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 466
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1fa69ca9440da0d0800000000000000
+      internalID: -3410064628374917347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_25
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 451
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fa3a88e1ffafa80800000000000000
+      internalID: -8432146845691302017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_26
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 366
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 694edbb817c91a270800000000000000
+      internalID: 8260055203063915670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_27
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 303
+        width: 32
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a1eca73712999bc0800000000000000
+      internalID: -3775826184157470300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_28
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 320
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c7ba5d650d4e470800000000000000
+      internalID: 8423086274460220536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_29
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 251
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0092f4cdf17ca8a20800000000000000
+      internalID: 3065481436033132800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_30
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 217
+        width: 35
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f5b66d87714d3b0800000000000000
+      internalID: -5488736238096916662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_31
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 245
+        width: 41
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e70db12353faa6560800000000000000
+      internalID: 7307845988370862206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_32
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 227
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb8d9763b75f4b20800000000000000
+      internalID: 3120809494840183772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_33
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 200
+        width: 26
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355e87184b0824da0800000000000000
+      internalID: -5962061443930462893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_34
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 206
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54efb2e5c8d76faf0800000000000000
+      internalID: -362964678127911355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_35
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 113
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5da678868c3bea70800000000000000
+      internalID: 8857239640666975580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_36
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 134
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f303a9e7f67f2b020800000000000000
+      internalID: 2356217613305655359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_37
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 143
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ae1de3deb547650800000000000000
+      internalID: 6229705259079559785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 26
+        width: 5
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f99672081ccf2b40800000000000000
+      internalID: 5417773280242604531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_39
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 52
+        width: 35
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a13aa8d7fec2dc0800000000000000
+      internalID: -3662289074483160514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_40
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 14
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef80dd54fd504550800000000000000
+      internalID: 6143013195860709352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_41
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 25
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597aad9a535aecd80800000000000000
+      internalID: -8228457819257788523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_42
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 0
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8dcb296ab38ef60800000000000000
+      internalID: 8063760719419332846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocks_far_43
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 0
+        width: 41
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f2af0d910dca170800000000000000
+      internalID: 8191150631578906447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rocks_far_0: 3700715481179018456
+      rocks_far_1: 5692321790276207127
+      rocks_far_10: -347385040234098367
+      rocks_far_11: -6587722604005391635
+      rocks_far_12: -5329929269033364694
+      rocks_far_13: -7685591790757161939
+      rocks_far_14: 1072605060668897928
+      rocks_far_15: 3496039994366872697
+      rocks_far_16: 6584065093602211504
+      rocks_far_17: 4640178251126308055
+      rocks_far_18: -4277698498373973360
+      rocks_far_19: -4714003564509918122
+      rocks_far_2: 4511918026120227674
+      rocks_far_20: 7923066665962879555
+      rocks_far_21: -8744139702737183449
+      rocks_far_22: -866867653406624699
+      rocks_far_23: -930379355927933719
+      rocks_far_24: -3410064628374917347
+      rocks_far_25: -8432146845691302017
+      rocks_far_26: 8260055203063915670
+      rocks_far_27: -3775826184157470300
+      rocks_far_28: 8423086274460220536
+      rocks_far_29: 3065481436033132800
+      rocks_far_3: 790785908038991364
+      rocks_far_30: -5488736238096916662
+      rocks_far_31: 7307845988370862206
+      rocks_far_32: 3120809494840183772
+      rocks_far_33: -5962061443930462893
+      rocks_far_34: -362964678127911355
+      rocks_far_35: 8857239640666975580
+      rocks_far_36: 2356217613305655359
+      rocks_far_37: 6229705259079559785
+      rocks_far_38: 5417773280242604531
+      rocks_far_39: -3662289074483160514
+      rocks_far_4: -4856982023081934961
+      rocks_far_40: 6143013195860709352
+      rocks_far_41: -8228457819257788523
+      rocks_far_42: 8063760719419332846
+      rocks_far_43: 8191150631578906447
+      rocks_far_5: 1316893734450987145
+      rocks_far_6: -4183511202773163140
+      rocks_far_7: -1542238704339111224
+      rocks_far_8: -5744673922514314412
+      rocks_far_9: -3226621319924247946
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
