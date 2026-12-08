@@ -10,6 +10,7 @@ namespace ChickenInvader
         [SerializeField] private Sprite[] eggBreakFrames;
         [SerializeField] private Sprite shockwaveRing;
         [SerializeField] private Sprite shockwaveGlow;
+        [SerializeField] private bool chickenDeath;
         private Health health;
         private ContactDamage contact;
         private NukeProjectile nuke;
@@ -27,14 +28,14 @@ namespace ChickenInvader
         {
             played = false;
             if (health != null) health.Died += PlayEffect;
-            if (contact != null) contact.Consumed += PlayEffect;
+            if (contact != null && !chickenDeath) contact.Consumed += PlayEffect;
             if (nuke != null) nuke.Detonated += PlayEffect;
         }
 
         private void OnDisable()
         {
             if (health != null) health.Died -= PlayEffect;
-            if (contact != null) contact.Consumed -= PlayEffect;
+            if (contact != null && !chickenDeath) contact.Consumed -= PlayEffect;
             if (nuke != null) nuke.Detonated -= PlayEffect;
         }
 
@@ -54,7 +55,8 @@ namespace ChickenInvader
             }
             if (sceneVfx == null) return;
             sceneVfx.Play(effectPrefab, transform.position, shakeStrength);
-            if (nuke != null) sceneVfx.PlayNukeShockwave(shockwaveRing, shockwaveGlow, transform.position);
+            if (chickenDeath) sceneVfx.PlayChickenDeath(transform.position, Mathf.Abs(transform.lossyScale.x));
+            else if (nuke != null) sceneVfx.PlayNukeShockwave(shockwaveRing, shockwaveGlow, transform.position);
             else sceneVfx.PlayEggBreak(eggBreakFrames, transform.position);
         }
     }

@@ -9,9 +9,66 @@ namespace ChickenInvader
     {
         [SerializeField] private RenderCameraShake cameraShake;
         [SerializeField] private Material spriteMaterial;
+        [SerializeField] private Sprite chickenDeathPuff;
+        [SerializeField] private Sprite[] chickenDeathFeathers;
         private readonly Dictionary<ParticleSystem, List<ParticleSystem>> pools = new();
         private readonly List<ParticleSystem> playing = new();
         private readonly List<SpriteRenderer> spritePool = new();
+        private readonly System.Random burstRandom = new();
+
+        public void PlayChickenDeath(Vector3 position, float visualScale)
+        {
+            if (!isActiveAndEnabled || spriteMaterial == null || chickenDeathPuff == null ||
+                chickenDeathFeathers == null || chickenDeathFeathers.Length == 0) return;
+            foreach (var sprite in chickenDeathFeathers)
+                if (sprite == null) return;
+            StartCoroutine(ChickenDeath(position, Mathf.Clamp(visualScale, 0.6f, 1.65f)));
+        }
+
+        private IEnumerator ChickenDeath(Vector3 position, float size)
+        {
+            // Draw the burst behind live enemies and projectiles so it cannot hide them.
+            var puff = GetSprite(chickenDeathPuff, position, -2);
+            var feathers = new (SpriteRenderer Renderer, Vector3 Travel, float Angle)[3];
+            int firstSprite = burstRandom.Next(chickenDeathFeathers.Length);
+            float startAngle = (float)burstRandom.NextDouble() * 360f;
+            for (int i = 0; i < feathers.Length; i++)
+            {
+                float angle = startAngle + 360f * i / feathers.Length;
+                float radians = angle * Mathf.Deg2Rad;
+                Vector3 travel = new Vector3(Mathf.Cos(radians), Mathf.Sin(radians), 0f) * (0.72f * size);
+                var sprite = chickenDeathFeathers[(firstSprite + i) % chickenDeathFeathers.Length];
+                var feather = GetSprite(sprite, position + travel * 0.14f, -1);
+                Vector3 spriteSize = sprite.bounds.size;
+                float length = 0.34f * size * (1f - 0.1f * i);
+                feather.transform.localScale = Vector3.one * (length / Mathf.Max(spriteSize.x, spriteSize.y));
+                feathers[i] = (feather, travel, angle);
+            }
+
+            const float duration = 0.48f;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            {
+                float progress = elapsed / duration;
+                float expansion = 1f - (1f - progress) * (1f - progress);
+                SetDiameter(puff, size * Mathf.Lerp(0.55f, 1.15f, expansion));
+                puff.color = new Color(1f, 1f, 1f, 0.65f * (1f - Mathf.Clamp01(progress * 1.65f)));
+
+                for (int i = 0; i < feathers.Length; i++)
+                {
+                    var (feather, travel, angle) = feathers[i];
+                    Vector3 drift = travel * Mathf.Lerp(0.14f, 1f, expansion) +
+                        Vector3.down * (0.42f * size * progress * progress);
+                    float spin = i == 1 ? -185f : 145f;
+                    feather.transform.SetPositionAndRotation(position + drift,
+                        Quaternion.Euler(0f, 0f, angle + spin * progress));
+                    feather.color = new Color(1f, 1f, 1f, 0.92f * (1f - progress * progress));
+                }
+                yield return null;
+            }
+
+            puff.gameObject.SetActive(false);
+            foreach (var feather in feathers) feather.Renderer.gameObject.SetActive(false);
+        }
 
         public void PlayEggBreak(Sprite[] frames, Vector3 position)
         {

@@ -218,7 +218,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.BurstOnEffectEvent
   effectPrefab: {fileID: 0}
-  shakeStrength: 0
+  shakeStrength: 1
   eggBreakFrames: []
   shockwaveRing: {fileID: 3376214842422506687, guid: 6004dac0bbeca2142ae823571ed666f3, type: 3}
   shockwaveGlow: {fileID: -1364586634116657082, guid: 32444bed1f5aa874ab991a79608a5b56, type: 3}

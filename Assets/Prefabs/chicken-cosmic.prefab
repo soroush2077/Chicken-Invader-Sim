@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 2391057659930803436}
   - component: {fileID: 9034928267815114417}
   - component: {fileID: 278724341608544165}
+  - component: {fileID: 114000102}
   - component: {fileID: 6915362907387713298}
   - component: {fileID: 7822754939166895013}
   - component: {fileID: 5876136970503655557}
@@ -279,3 +280,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.HitFlash
   duration: 0.12
   flashTint: {r: 1, g: 0.25, b: 0.25, a: 0.4}
+--- !u!114 &114000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7468790267804440074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26838ce78c223dc41a0cff013ce4a0e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.BurstOnEffectEvent
+  effectPrefab: {fileID: 0}
+  shakeStrength: 0
+  eggBreakFrames: []
+  shockwaveRing: {fileID: 0}
+  shockwaveGlow: {fileID: 0}
+  chickenDeath: 1

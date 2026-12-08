@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5818050436646603232}
   - component: {fileID: 3116378515795549827}
   - component: {fileID: 960607553321346233}
+  - component: {fileID: 114000102}
   - component: {fileID: 2874186544652707862}
   - component: {fileID: 567227020408860374}
   - component: {fileID: 8966631291669930980}
@@ -529,3 +530,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5818050436646603232}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &114000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1628203726069193289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26838ce78c223dc41a0cff013ce4a0e8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.BurstOnEffectEvent
+  effectPrefab: {fileID: 0}
+  shakeStrength: 0
+  eggBreakFrames: []
+  shockwaveRing: {fileID: 0}
+  shockwaveGlow: {fileID: 0}
+  chickenDeath: 1

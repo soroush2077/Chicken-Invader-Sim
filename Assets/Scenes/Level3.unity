@@ -435,6 +435,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 1900000110}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -473,7 +474,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -2175,6 +2176,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1900000033}
   - component: {fileID: 1900000034}
+  - component: {fileID: 1900000111}
   m_Layer: 0
   m_Name: Scene VFX
   m_TagString: Untagged
@@ -2209,8 +2211,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e241924df38059f459231cd7e9755a1f, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.SceneVfx
-  cameraShake: {fileID: 0}
+  cameraShake: {fileID: 1900000110}
   spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  chickenDeathPuff: {fileID: -6376681854768219317, guid: 63eebe24f73be19498fa368251a4ee7e, type: 3}
+  chickenDeathFeathers:
+  - {fileID: 6961247541846586972, guid: 7d7d8d62493a82e49a9eb636ebd205e8, type: 3}
+  - {fileID: 8647738083597034294, guid: d1c336f4de50c254d81b613f028baae3, type: 3}
+  - {fileID: -3749950479699637, guid: 40496d49d89837c45896b6d9d9a0717a, type: 3}
+  - {fileID: -6527111104066198619, guid: 829561e29d6a79343a30bdbd54080c76, type: 3}
+--- !u!114 &1900000110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7220614c20d9a6e40ad6c70f641b1a96, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.RenderCameraShake
+  duration: 0.22
+  amplitude: 0.12
+--- !u!114 &1900000111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 7ceeb4cb3e794d788a72265f7cc85d20, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
