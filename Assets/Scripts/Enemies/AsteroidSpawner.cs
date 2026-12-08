@@ -54,6 +54,7 @@ namespace ChickenInvader
                 Vector2 velocity = TravelDirection(wave.AsteroidDirection, size) * wave.MoveSpeed;
                 var pool = asteroidPools[UnityEngine.Random.Range(0, asteroidPools.Length)];
                 var asteroid = pool.Spawn(position, Quaternion.identity, velocity);
+                asteroid.GetComponent<Health>().Died += static () => GameAudio.Play(AudioCue.MeteorExplosion);
                 living.Add(asteroid);
                 asteroid.Despawned += OnDespawned;
                 if (i < wave.Count - 1) yield return new WaitForSeconds(wave.SpawnInterval);

@@ -43,6 +43,9 @@ namespace ChickenInvader
         {
             if (played) return;
             played = true;
+            if (chickenDeath) GameAudio.Play(TryGetComponent<BossController>(out _) ? AudioCue.BossDeath : AudioCue.ChickenDeath);
+            else if (nuke != null) GameAudio.Play(AudioCue.NukeExplosion);
+            else if (eggBreakFrames != null && eggBreakFrames.Length > 0) GameAudio.Play(AudioCue.EggCrack);
             if (sceneVfx == null || sceneVfx.gameObject.scene != gameObject.scene)
             {
                 sceneVfx = null;

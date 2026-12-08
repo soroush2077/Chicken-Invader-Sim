@@ -76,13 +76,17 @@ namespace ChickenInvader
 
         private void NewGame()
         {
-            if (manager.Flow == GameFlow.MainMenu) manager.StartNewRun();
+            if (manager.Flow != GameFlow.MainMenu) return;
+            GameAudio.Play(AudioCue.MenuButton);
+            manager.StartNewRun();
         }
 
         private void ContinueGame()
         {
-            if (manager.Flow == GameFlow.MainMenu && !manager.ContinueRun())
+            if (manager.Flow == GameFlow.MainMenu)
             {
+                GameAudio.Play(AudioCue.MenuButton);
+                if (manager.ContinueRun()) return;
                 continueButton.interactable = false;
                 EventSystem.current?.SetSelectedGameObject(newGameButton.gameObject);
             }
@@ -93,12 +97,14 @@ namespace ChickenInvader
         private void SetMusic(float value)
         {
             VolumePreferences.Music = value;
+            GameAudio.RefreshVolumes();
             volumeChanged = true;
         }
 
         private void SetEffects(float value)
         {
             VolumePreferences.Effects = value;
+            GameAudio.RefreshVolumes();
             volumeChanged = true;
         }
     }

@@ -15,7 +15,7 @@ MonoBehaviour:
   LevelNumber: 1
   SceneName: Level1
   Theme: Earth Orbit
-  Music: {fileID: 0}
+  Music: {fileID: 8300000, guid: 4b9c92e01d534ed418f774c95803d89c, type: 3}
   ChickenPrefab: {fileID: 4358639167743500464, guid: 2dd139c24d792e143a38e48887d0ea79, type: 3}
   BossPrefab: {fileID: 6579207239803776795, guid: 84fa12b99f207914495c023917da25ed, type: 3}
   Rounds:

@@ -41,6 +41,7 @@ namespace ChickenInvader
             if (manager == null || !manager.AllowsGameplay) return;
             collected = true;
             manager.UpgradeWeapon();
+            GameAudio.Play(AudioCue.LaserUpgrade);
             Destroy(gameObject);
         }
     }

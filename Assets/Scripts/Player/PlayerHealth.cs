@@ -61,7 +61,9 @@ namespace ChickenInvader
 
             // Set the guard before state events can trigger another collision or damage call.
             invulnerableUntil = Time.time + invulnerabilitySeconds;
-            return manager.TakePlayerHit();
+            bool tookHit = manager.TakePlayerHit();
+            if (tookHit && !manager.State.IsGameOver) GameAudio.Play(AudioCue.PlayerHit);
+            return tookHit;
         }
 
         private void ResetDamageState()

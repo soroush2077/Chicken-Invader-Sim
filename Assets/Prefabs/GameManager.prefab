@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4077619987345165955}
   - component: {fileID: 1775592482221722113}
+  - component: {fileID: 114000150}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -55,3 +56,35 @@ MonoBehaviour:
     score: 0
     bombs: 2
     weaponPower: 1
+--- !u!114 &114000150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2751859324309743809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a6956b267074748ac90419b74279d0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.GameAudio
+  musicGroup: {fileID: 24300003, guid: e6dc392d3fea4dfca0d2b1fa3a250d5b, type: 2}
+  effectsGroup: {fileID: 24300004, guid: e6dc392d3fea4dfca0d2b1fa3a250d5b, type: 2}
+  engineGroup: {fileID: 24300005, guid: e6dc392d3fea4dfca0d2b1fa3a250d5b, type: 2}
+  menuMusic: {fileID: 8300000, guid: 00a6d59b60ac1774ca6404f8539a6431, type: 3}
+  engineLoop: {fileID: 8300000, guid: bbdc1b0f9a22e4c48a456aa0bdea0f44, type: 3}
+  laserSmall: {fileID: 8300000, guid: 57a7680d5fff2434eb0c9852cbe7d0d0, type: 3}
+  laserMedium: {fileID: 8300000, guid: 4023e55176823a94abc09dca0e832126, type: 3}
+  laserLarge: {fileID: 8300000, guid: eb5af09f8681881488b391a9e285559d, type: 3}
+  layEgg: {fileID: 8300000, guid: 8c8a5b8e19ad43c42b503c5eb3f78bb7, type: 3}
+  eggCrack: {fileID: 8300000, guid: 9d5922a9285c8ca438e1254861ca9c20, type: 3}
+  chickenDeath: {fileID: 8300000, guid: 51d9f41fa2cfbac42a718255982988ba, type: 3}
+  meteorExplosion: {fileID: 8300000, guid: 50e9aecc45a9cd243b7a819388ce4a3f, type: 3}
+  drumstick: {fileID: 8300000, guid: 81a207afe5e1d29428b3e8bc41266ffc, type: 3}
+  laserUpgrade: {fileID: 8300000, guid: 16e8ece28f3252447bfd41561634f55c, type: 3}
+  newNuke: {fileID: 8300000, guid: 09efffafa7838bc4589202fc4e78c0f0, type: 3}
+  playerHit: {fileID: 8300000, guid: 812e851bda7d5b64e91d70368dd48ad8, type: 3}
+  nukeExplosion: {fileID: 8300000, guid: 5884994c3b6af4c4b895e5cd6ed9bd3c, type: 3}
+  menuButton: {fileID: 8300000, guid: 902b350862658e247b3e9d4dc8cd1a6e, type: 3}
+  gameOver: {fileID: 8300000, guid: 2030858983249e448b555fe0cd6e436e, type: 3}
+  levelWin: {fileID: 8300000, guid: ca641f92dc5bfc740880f6ce012969d3, type: 3}

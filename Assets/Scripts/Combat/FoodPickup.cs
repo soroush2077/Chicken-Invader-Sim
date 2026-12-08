@@ -28,7 +28,9 @@ namespace ChickenInvader
 
             // Returning it immediately prevents multiple colliders from collecting the same spawn.
             pooled.Despawn();
+            int previousBombs = manager.State.Bombs;
             manager.CollectFood(score, progress);
+            GameAudio.Play(manager.State.Bombs > previousBombs ? AudioCue.NewNuke : AudioCue.Drumstick);
         }
     }
 }

@@ -41,6 +41,7 @@ namespace ChickenInvader
         private RoundManager rounds;
         private Health bossHealth;
         private bool connected;
+        private Button[] buttons;
 
         private void OnEnable()
         {
@@ -61,6 +62,8 @@ namespace ChickenInvader
             manager.State.Changed += RefreshHud;
             manager.FlowChanged += ShowFlow;
             rounds.ActiveBossChanged += BindBoss;
+            buttons = new[] { resumeButton, pauseMenuButton, retryButton, gameOverMenuButton, victoryMenuButton };
+            foreach (var button in buttons) button.onClick.AddListener(PlayButtonSound);
             resumeButton.onClick.AddListener(manager.Resume);
             pauseMenuButton.onClick.AddListener(manager.ReturnToMenu);
             retryButton.onClick.AddListener(Retry);
@@ -85,6 +88,7 @@ namespace ChickenInvader
                 victoryMenuButton.onClick.RemoveListener(manager.ReturnToMenu);
             }
             retryButton.onClick.RemoveListener(Retry);
+            foreach (var button in buttons) button.onClick.RemoveListener(PlayButtonSound);
             if (rounds != null) rounds.ActiveBossChanged -= BindBoss;
             if (bossHealth != null) bossHealth.Damaged -= RefreshBossBar;
             bossHealth = null;
@@ -99,6 +103,7 @@ namespace ChickenInvader
         }
 
         private void Retry() => manager.RetryLevel();
+        private static void PlayButtonSound() => GameAudio.Play(AudioCue.MenuButton);
 
         private void RefreshHud()
         {

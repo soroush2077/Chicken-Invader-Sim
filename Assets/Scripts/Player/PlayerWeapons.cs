@@ -100,6 +100,12 @@ namespace ChickenInvader
                 Vector2 velocity = rotation * Vector3.up * weapon.ProjectileSpeed;
                 projectilePools[index].Spawn(position, rotation, velocity);
             }
+            GameAudio.Play(index switch
+            {
+                0 => AudioCue.LaserSmall,
+                1 => AudioCue.LaserMedium,
+                _ => AudioCue.LaserLarge
+            });
         }
 
         private void UseBomb()

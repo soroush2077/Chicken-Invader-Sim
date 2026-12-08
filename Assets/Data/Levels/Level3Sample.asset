@@ -15,7 +15,7 @@ MonoBehaviour:
   LevelNumber: 3
   SceneName: Level3
   Theme: Earth Orbit
-  Music: {fileID: 0}
+  Music: {fileID: 8300000, guid: caf9d9767600d2741a8f1f4f53cc3349, type: 3}
   ChickenPrefab: {fileID: 7468790267804440074, guid: f7c81d791d4467e47a0f0b78e8eb6a8a, type: 3}
   BossPrefab: {fileID: 8488655904467147872, guid: a06e39a94ad64f947ac4d603d622eff9, type: 3}
   Rounds:

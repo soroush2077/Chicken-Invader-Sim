@@ -152,6 +152,7 @@ namespace ChickenInvader
             }
             if (Time.time < nextEggAt) return;
             eggPool.Spawn(eggPoint.position, Quaternion.identity, Vector2.down * wave.EggSpeed);
+            GameAudio.Play(AudioCue.LayEgg);
             ScheduleEgg();
         }
 

@@ -69,6 +69,7 @@ namespace ChickenInvader
                 yield break;
             }
             yield return new WaitForSecondsRealtime(transitionDelay);
+            while (GameAudio.IsLevelWinPlaying) yield return null;
             transition = null;
             try
             {

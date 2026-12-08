@@ -276,6 +276,7 @@ namespace ChickenInvader
                 eggs.Add(egg);
                 egg.Despawned += OnEggDespawned;
             }
+            GameAudio.Play(AudioCue.LayEgg);
         }
 
         private static Vector2 Rotate(Vector2 direction, float angle) => Quaternion.Euler(0f, 0f, angle) * direction;
