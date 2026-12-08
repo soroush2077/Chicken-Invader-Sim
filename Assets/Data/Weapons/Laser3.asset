@@ -15,9 +15,8 @@ MonoBehaviour:
   DisplayName: Spread Laser
   Icon: {fileID: 21300000, guid: 194ad58d0919bf44ba97520d444b8b63, type: 3}
   ProjectilePrefab: {fileID: 5471959982093915290, guid: 515f28176cff78d46aa5ca6925cfa39c, type: 3}
-  Damage: 1
   ProjectileSpeed: 10
-  FireInterval: 0.5
+  FireInterval: 0.35
   Shots:
   - Offset: {x: 0, y: 0}
     AngleDegrees: -15

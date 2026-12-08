@@ -15,7 +15,7 @@ MonoBehaviour:
   Kind: 1
   Count: 30
   MoveSpeed: 4
-  SpawnInterval: 0.25
+  SpawnInterval: 0.3
   Formation: 0
   FormationColumns: 0
   FormationSpacing: {x: 1.6, y: 1.2}
@@ -32,4 +32,4 @@ MonoBehaviour:
   DiveInterval: 6
   DiveChance: 0.25
   DiveSpeed: 6
-  AsteroidDirection: 0
+  AsteroidDirection: 1

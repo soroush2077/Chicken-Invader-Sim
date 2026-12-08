@@ -18,6 +18,11 @@ namespace ChickenInvader
         private GameManager manager;
         private Camera playAreaCamera;
         private float nextFireAt;
+        private InputAction fireInput;
+        private InputAction bombInput;
+        private bool fireHeld;
+        private bool firePressed;
+        private bool bombPressed;
 
         private void OnEnable()
         {
@@ -29,6 +34,11 @@ namespace ChickenInvader
                 enabled = false;
                 return;
             }
+            fireInput = fireAction.action;
+            bombInput = bombAction.action;
+            fireInput.performed += OnFirePerformed;
+            fireInput.canceled += OnFireCanceled;
+            bombInput.performed += OnBombPerformed;
             manager.FlowChanged += OnFlowChanged;
             OnFlowChanged(manager.Flow);
             manager.RunStarted += ResetCooldown;
@@ -57,8 +67,13 @@ namespace ChickenInvader
 
         private void OnDisable()
         {
-            if (fireAction != null && fireAction.action != null) fireAction.action.Disable();
-            if (bombAction != null && bombAction.action != null) bombAction.action.Disable();
+            if (fireInput != null)
+            {
+                fireInput.performed -= OnFirePerformed;
+                fireInput.canceled -= OnFireCanceled;
+            }
+            if (bombInput != null) bombInput.performed -= OnBombPerformed;
+            OnFlowChanged(GameFlow.Loading);
             if (manager != null)
             {
                 manager.FlowChanged -= OnFlowChanged;
@@ -68,24 +83,25 @@ namespace ChickenInvader
 
         private void OnFlowChanged(GameFlow flow)
         {
-            if (flow == GameFlow.Playing)
-            {
-                fireAction.action.Enable();
-                bombAction.action.Enable();
-            }
-            else
-            {
-                fireAction.action.Disable();
-                bombAction.action.Disable();
-            }
+            if (flow == GameFlow.Playing) return;
+            fireHeld = firePressed = bombPressed = false;
         }
+
+        private void OnFirePerformed(InputAction.CallbackContext _) => fireHeld = firePressed = true;
+        private void OnFireCanceled(InputAction.CallbackContext _) => fireHeld = false;
+        private void OnBombPerformed(InputAction.CallbackContext _) => bombPressed = true;
 
         private void Update()
         {
             if (!manager.AllowsGameplay) return;
-            if (bombAction.action.WasPressedThisFrame()) UseBomb();
-            if ((fireAction.action.IsPressed() || fireAction.action.WasPressedThisFrame()) && Time.time >= nextFireAt)
-                Fire();
+            if (bombPressed)
+            {
+                bombPressed = false;
+                UseBomb();
+            }
+            bool shouldFire = fireHeld || firePressed;
+            firePressed = false;
+            if (shouldFire && Time.time >= nextFireAt) Fire();
         }
 
         private void Fire()

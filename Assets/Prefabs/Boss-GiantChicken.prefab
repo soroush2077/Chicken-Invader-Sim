@@ -196,6 +196,8 @@ MonoBehaviour:
   barrageDuration: 3.5
   specialDuration: 2.6
   summonCount: 2
+  enrageAtPercent: 30
+  defeatScore: 2000
   state: 0
 --- !u!60 &5086619242543013373
 PolygonCollider2D:

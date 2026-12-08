@@ -49,6 +49,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a71931c6865529c4aacb93832daef3d9, type: 2}
   - {fileID: 11400000, guid: 772414cd8fa65004ca7f00bb78926a8b, type: 2}
   - {fileID: 11400000, guid: 5ec8f18b70c30db4b95b986aabd48cf8, type: 2}
+  inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   state:
     levelIndex: 0
     roundIndex: 0

@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using Button = UnityEngine.UI.Button;
 using Image = UnityEngine.UI.Image;
 using Slider = UnityEngine.UI.Slider;
@@ -29,12 +28,14 @@ namespace ChickenInvader
 
         [Header("Game Over")]
         [SerializeField] private GameObject gameOverPanel;
+        [SerializeField] private TMP_Text gameOverScore;
         [SerializeField] private Button retryButton;
         [SerializeField] private Button gameOverMenuButton;
 
         [Header("Level Results")]
         [SerializeField] private GameObject levelClearedPanel;
         [SerializeField] private GameObject victoryPanel;
+        [SerializeField] private TMP_Text victoryScore;
         [SerializeField] private Button victoryMenuButton;
 
         private GameManager manager;
@@ -50,8 +51,8 @@ namespace ChickenInvader
             if (manager == null || rounds == null || rounds.gameObject.scene != gameObject.scene ||
                 statsText == null || foodText == null || foodBar == null || bossBar == null ||
                 pausePanel == null || resumeButton == null || pauseMenuButton == null ||
-                gameOverPanel == null || retryButton == null || gameOverMenuButton == null ||
-                levelClearedPanel == null || victoryPanel == null || victoryMenuButton == null)
+                gameOverPanel == null || gameOverScore == null || retryButton == null || gameOverMenuButton == null ||
+                levelClearedPanel == null || victoryPanel == null || victoryScore == null || victoryMenuButton == null)
             {
                 Debug.LogError("Gameplay UI needs GameManager, a RoundManager in this scene, and all UI references.", this);
                 enabled = false;
@@ -94,14 +95,6 @@ namespace ChickenInvader
             bossHealth = null;
         }
 
-        private void Update()
-        {
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame != true &&
-                Gamepad.current?.startButton.wasPressedThisFrame != true) return;
-            if (manager.Flow == GameFlow.Paused) manager.Resume();
-            else manager.Pause();
-        }
-
         private void Retry() => manager.RetryLevel();
         private static void PlayButtonSound() => GameAudio.Play(AudioCue.MenuButton);
 
@@ -113,7 +106,7 @@ namespace ChickenInvader
             bool isCurrentLevel = manager.CurrentLevel == level;
             int round = isCurrentLevel ? state.RoundIndex + 1 : 1;
             statsText.text = $"<color=#A9C0D6><size=18>LEVEL {level.LevelNumber}  /  ROUND {round} OF {level.Rounds.Length}</size></color>\n" +
-                $"<b>Score {state.Score:N0}</b>";
+                $"<b>Score {state.Score:N0}</b>\n<color=#F6D17B><size=18>Best {manager.HighScore:N0}</size></color>";
             for (int i = 0; i < lifeHearts.Length; i++)
             {
                 if (lifeHearts[i] != null)
@@ -127,6 +120,8 @@ namespace ChickenInvader
 
         private void ShowFlow(GameFlow flow)
         {
+            if (flow == GameFlow.GameOver) gameOverScore.text = ResultScoreText();
+            if (flow == GameFlow.Victory) victoryScore.text = ResultScoreText();
             pausePanel.SetActive(flow == GameFlow.Paused);
             gameOverPanel.SetActive(flow == GameFlow.GameOver);
             levelClearedPanel.SetActive(flow == GameFlow.LevelCleared);
@@ -140,6 +135,9 @@ namespace ChickenInvader
             };
             EventSystem.current?.SetSelectedGameObject(focus != null ? focus.gameObject : null);
         }
+
+        private string ResultScoreText() =>
+            $"Run score {manager.State.Score:N0}   <color=#F6D17B>Best {manager.HighScore:N0}</color>";
 
         private void BindBoss(BossController boss)
         {

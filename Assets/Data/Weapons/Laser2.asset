@@ -15,9 +15,8 @@ MonoBehaviour:
   DisplayName: Twin Laser
   Icon: {fileID: 21300000, guid: 194ad58d0919bf44ba97520d444b8b63, type: 3}
   ProjectilePrefab: {fileID: 3614103796805889213, guid: 30e5bccb78437664183f18b52a54c681, type: 3}
-  Damage: 1
   ProjectileSpeed: 10
-  FireInterval: 0.4
+  FireInterval: 0.3
   Shots:
   - Offset: {x: -0.15, y: 0}
     AngleDegrees: 0

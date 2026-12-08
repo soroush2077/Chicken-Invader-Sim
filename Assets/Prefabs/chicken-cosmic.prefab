@@ -190,9 +190,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e402397c216414a45b9b4ec74dd5d4fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.Health
-  maxHealth: 8
+  maxHealth: 7
   bombResponse: 1
   bombDamageFraction: 0.2
+--- !u!114 &114000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7468790267804440074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26838ce78c223dc41a0cff013ce4a0e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.BurstOnEffectEvent
+  effectPrefab: {fileID: 0}
+  shakeStrength: 0
+  eggBreakFrames: []
+  shockwaveRing: {fileID: 0}
+  shockwaveGlow: {fileID: 0}
+  chickenDeath: 1
 --- !u!114 &6915362907387713298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,7 +240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca0faea40dd4e5b4894ea93ce0afad72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.EnemyRewards
-  score: 100
+  score: 150
   giftChance: 0.1
   giftPrefab: {fileID: 2046928964809400530, guid: 02007c59dcd9b65458dfaa0a28efdd50, type: 3}
 --- !u!50 &5876136970503655557
@@ -280,21 +298,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.HitFlash
   duration: 0.12
   flashTint: {r: 1, g: 0.25, b: 0.25, a: 0.4}
---- !u!114 &114000102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7468790267804440074}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26838ce78c223dc41a0cff013ce4a0e8, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.BurstOnEffectEvent
-  effectPrefab: {fileID: 0}
-  shakeStrength: 0
-  eggBreakFrames: []
-  shockwaveRing: {fileID: 0}
-  shockwaveGlow: {fileID: 0}
-  chickenDeath: 1
+  whiteFlashMaterial: {fileID: 0}

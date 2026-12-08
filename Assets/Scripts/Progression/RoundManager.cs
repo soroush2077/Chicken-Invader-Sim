@@ -176,6 +176,7 @@ namespace ChickenInvader
         {
             if (phase != RoundPhase.Boss || boss != ActiveBoss) return;
             boss.Defeated -= OnBossDefeated;
+            manager.AddScore(boss.DefeatScore);
             SetActiveBoss(null);
             phase = RoundPhase.Cleared;
             ClearTransientObjects(keepPickups: true);

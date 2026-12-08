@@ -126,7 +126,7 @@ MonoBehaviour:
   moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   shipVisual: {fileID: 1005571261168631633}
   playAreaCamera: {fileID: 0}
-  moveSpeed: 8
+  moveSpeed: 10
 --- !u!114 &3056539053767115346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259,6 +259,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &114000110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5179117001058858856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb7d37365447478eb825c497ea3048fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ShipExhaust
+  flameMaterial: {fileID: 2100000, guid: bf68bd7cf41348b288eabfcdb90c6412, type: 2}
+  nozzleOffset: {x: 0, y: -0.39}
 --- !u!1 &5744883228495783773
 GameObject:
   m_ObjectHideFlags: 0
@@ -290,17 +304,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2123293283034559840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &114000110
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5179117001058858856}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb7d37365447478eb825c497ea3048fb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ShipExhaust
-  flameMaterial: {fileID: 2100000, guid: bf68bd7cf41348b288eabfcdb90c6412, type: 2}
-  nozzleOffset: {x: 0, y: -0.39}

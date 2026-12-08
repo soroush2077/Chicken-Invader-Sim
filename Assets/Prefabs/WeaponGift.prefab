@@ -214,3 +214,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.WeaponGift
   fallSpeed: 2
   lifetime: 12
+  maxPowerScore: 300

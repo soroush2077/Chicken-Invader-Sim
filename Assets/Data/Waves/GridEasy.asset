@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: GridEasy
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.WaveDataSO
   Kind: 0
-  EnemyPrefab: {fileID: 0}
-  Count: 12
-  Health: 1
+  Count: 8
   MoveSpeed: 3.5
   SpawnInterval: 0.25
   Formation: 0

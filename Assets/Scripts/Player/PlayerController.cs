@@ -15,18 +15,19 @@ namespace ChickenInvader
         private Rigidbody2D body;
         private GameManager manager;
         private BoxCollider2D hitbox;
+        private InputAction movement;
         private Vector2 moveInput;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             hitbox = GetComponent<BoxCollider2D>();
+            movement = moveAction?.action;
             if (shipVisual == null) shipVisual = GetComponentInChildren<SpriteRenderer>();
             if (playAreaCamera == null) playAreaCamera = Camera.main;
 
-            if (moveAction == null || moveAction.action == null ||
-                moveAction.action.type != InputActionType.Value ||
-                moveAction.action.expectedControlType != "Vector2" ||
+            if (movement == null || movement.type != InputActionType.Value ||
+                movement.expectedControlType != "Vector2" ||
                 shipVisual == null || playAreaCamera == null)
             {
                 Debug.LogError("Player needs a Value/Vector2 Move action, a ship SpriteRenderer, and a MainCamera.", this);
@@ -47,6 +48,8 @@ namespace ChickenInvader
 
         private void OnEnable()
         {
+            movement.performed += OnMove;
+            movement.canceled += OnMoveCanceled;
             manager = GameManager.Instance;
             if (manager != null) manager.FlowChanged += OnFlowChanged;
             OnFlowChanged(manager != null ? manager.Flow : GameFlow.Playing);
@@ -54,31 +57,30 @@ namespace ChickenInvader
 
         private void OnDisable()
         {
+            if (movement != null)
+            {
+                movement.performed -= OnMove;
+                movement.canceled -= OnMoveCanceled;
+            }
             if (manager != null) manager.FlowChanged -= OnFlowChanged;
             OnFlowChanged(GameFlow.Loading);
         }
 
         private void OnFlowChanged(GameFlow flow)
         {
-            if (flow == GameFlow.Playing) moveAction?.action?.Enable();
-            else
-            {
-                moveAction?.action?.Disable();
-                moveInput = Vector2.zero;
-                if (body != null) body.linearVelocity = Vector2.zero;
-            }
+            if (flow == GameFlow.Playing) return;
+            moveInput = Vector2.zero;
+            if (body != null) body.linearVelocity = Vector2.zero;
         }
 
-        private void Update()
-        {
-            moveInput = moveAction.action.enabled
-                ? Vector2.ClampMagnitude(moveAction.action.ReadValue<Vector2>(), 1f)
-                : Vector2.zero;
-        }
+        private void OnMove(InputAction.CallbackContext context) =>
+            moveInput = Vector2.ClampMagnitude(context.ReadValue<Vector2>(), 1f);
+
+        private void OnMoveCanceled(InputAction.CallbackContext _) => moveInput = Vector2.zero;
 
         private void FixedUpdate()
         {
-            if (!moveAction.action.enabled) return;
+            if (!movement.enabled) return;
             Vector2 target = body.position + moveInput * (moveSpeed * Time.fixedDeltaTime);
             Bounds bounds = shipVisual.bounds;
             bounds.Encapsulate(hitbox.bounds);

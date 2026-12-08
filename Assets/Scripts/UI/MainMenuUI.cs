@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Button = UnityEngine.UI.Button;
@@ -13,6 +14,7 @@ namespace ChickenInvader
         [SerializeField] private Button quitButton;
         [SerializeField] private Slider musicVolume;
         [SerializeField] private Slider effectsVolume;
+        [SerializeField] private TMP_Text scoreSummary;
         private GameManager manager;
         private bool volumeChanged;
 
@@ -67,6 +69,11 @@ namespace ChickenInvader
         private void Refresh(GameFlow flow)
         {
             bool ready = flow == GameFlow.MainMenu;
+            if (scoreSummary != null && ready)
+            {
+                string best = $"<color=#F6D17B>Best score {manager.HighScore:N0}</color>";
+                scoreSummary.text = manager.LastRunScore >= 0 ? $"{best}   ·   Last run {manager.LastRunScore:N0}" : best;
+            }
             newGameButton.interactable = ready;
             quitButton.interactable = ready;
             continueButton.interactable = ready && manager.CanContinue();

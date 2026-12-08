@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Runtime.Serialization;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace ChickenInvader
@@ -12,16 +13,27 @@ namespace ChickenInvader
     public sealed class GameManager : MonoBehaviour
     {
         private const string MainMenuScene = "MainMenu";
+        private const string HighScoreKey = "HighScore";
+        private const string CompletedRunsKey = "CompletedRunCount";
+        private const string RunScorePrefix = "RunScore.";
         [SerializeField] private LevelDataSO[] levels = Array.Empty<LevelDataSO>();
+        [SerializeField] private InputActionAsset inputActions;
         [SerializeField, Min(1)] private int foodForBomb = 100;
         [SerializeField] private RunState state = new RunState();
         private SaveSystem saves;
         private SaveData retryCheckpoint;
+        private InputActionMap playerMap;
+        private InputActionMap pauseMap;
+        private InputAction pauseAction;
+        private int completedRuns;
+        private bool highScorePending;
 
         public static GameManager Instance { get; private set; }
         public RunState State => state;
         public int LevelCount => levels.Length;
         public int FoodForBomb => Mathf.Max(1, foodForBomb);
+        public int HighScore { get; private set; }
+        public int LastRunScore { get; private set; }
         public LevelDataSO CurrentLevel => GetLevel(state.LevelIndex);
         public event Action Defeated;
         public event Action RunStarted;
@@ -52,6 +64,15 @@ namespace ChickenInvader
             saveDirectory = Path.Combine(saveDirectory, "EditorSaves");
 #endif
             saves = new SaveSystem(saveDirectory);
+            HighScore = Mathf.Max(0, PlayerPrefs.GetInt(HighScoreKey, 0));
+            completedRuns = Mathf.Max(0, PlayerPrefs.GetInt(CompletedRunsKey, 0));
+            LastRunScore = completedRuns > 0 ? PlayerPrefs.GetInt(RunScorePrefix + completedRuns, -1) : -1;
+            if (TryReadCheckpoint(out var checkpoint, out _)) TrackHighScore(checkpoint.score);
+            state.Changed += OnRunStateChanged;
+            playerMap = inputActions?.FindActionMap("Player");
+            pauseMap = inputActions?.FindActionMap("Game Menu");
+            pauseAction = pauseMap?.FindAction("Pause");
+            if (pauseAction != null) pauseAction.performed += OnPausePerformed;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             Debug.Log($"Checkpoint path: {saves.SavePath}", this);
 #endif
@@ -64,7 +85,13 @@ namespace ChickenInvader
         private void OnDestroy()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
-            if (Instance == this) Instance = null;
+            if (Instance != this) return;
+            state.Changed -= OnRunStateChanged;
+            if (pauseAction != null) pauseAction.performed -= OnPausePerformed;
+            pauseMap?.Disable();
+            playerMap?.Disable();
+            SaveHighScore();
+            Instance = null;
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -81,7 +108,17 @@ namespace ChickenInvader
             bool changed = Flow != next;
             Flow = next;
             Time.timeScale = RunsSimulation(next) ? 1f : 0f;
+            if (next == GameFlow.Playing) playerMap?.Enable();
+            else playerMap?.Disable();
+            if (next == GameFlow.Playing || next == GameFlow.Paused) pauseMap?.Enable();
+            else pauseMap?.Disable();
             if (changed) FlowChanged?.Invoke(next);
+        }
+
+        private void OnPausePerformed(InputAction.CallbackContext _)
+        {
+            if (Flow == GameFlow.Paused) Resume();
+            else Pause();
         }
 
         internal static bool RunsSimulation(GameFlow flow) =>
@@ -103,12 +140,15 @@ namespace ChickenInvader
                 Flow != GameFlow.Victory && Flow != GameFlow.LevelCleared) return;
             if (!Application.CanStreamedLevelBeLoaded(MainMenuScene))
                 throw new InvalidOperationException("Enable MainMenu in the Build Profiles Scene List.");
+            SaveHighScore();
             LoadScene(MainMenuScene);
         }
 
         internal void ShowLevelResult(bool isVictory)
         {
-            if (AllowsGameplay) SetFlow(isVictory ? GameFlow.Victory : GameFlow.LevelCleared);
+            if (!AllowsGameplay) return;
+            if (isVictory) RecordRunResult();
+            SetFlow(isVictory ? GameFlow.Victory : GameFlow.LevelCleared);
         }
 
         internal void LoadLevel(int index)
@@ -287,6 +327,7 @@ namespace ChickenInvader
 
         private void WriteCheckpoint(SaveData checkpoint)
         {
+            SaveHighScore();
             try { saves.Write(checkpoint); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is SerializationException)
             {
@@ -295,6 +336,34 @@ namespace ChickenInvader
         }
 
         public void AddScore(int amount) => state.AddScore(amount);
+
+        private void OnRunStateChanged() => TrackHighScore(state.Score);
+
+        private void TrackHighScore(int score)
+        {
+            if (score <= HighScore) return;
+            HighScore = score;
+            PlayerPrefs.SetInt(HighScoreKey, score);
+            highScorePending = true;
+        }
+
+        private void SaveHighScore()
+        {
+            if (!highScorePending) return;
+            PlayerPrefs.Save();
+            highScorePending = false;
+        }
+
+        private void RecordRunResult()
+        {
+            LastRunScore = state.Score;
+            completedRuns++;
+            PlayerPrefs.SetInt(RunScorePrefix + completedRuns, LastRunScore);
+            PlayerPrefs.SetInt(CompletedRunsKey, completedRuns);
+            PlayerPrefs.Save();
+            highScorePending = false;
+        }
+
         public bool UpgradeWeapon() => state.UpgradeWeapon();
         public bool SpendBomb() => state.SpendBomb();
         internal void CollectFood(int points, int progress) => state.CollectFood(points, progress, FoodForBomb);
@@ -304,6 +373,7 @@ namespace ChickenInvader
             if (!AllowsGameplay || !state.TakePlayerHit()) return false;
             if (state.IsGameOver)
             {
+                RecordRunResult();
                 retryCheckpoint = state.CaptureCheckpoint();
                 retryCheckpoint.roundIndex = 0;
                 retryCheckpoint.lives = 3;

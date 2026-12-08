@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: AsteroidMedium
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.WaveDataSO
   Kind: 1
-  Count: 50
+  Count: 45
   MoveSpeed: 5
-  SpawnInterval: 0.15
+  SpawnInterval: 0.25
   Formation: 0
   FormationColumns: 0
   FormationSpacing: {x: 1.6, y: 1.2}

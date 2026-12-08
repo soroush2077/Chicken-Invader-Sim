@@ -13,9 +13,7 @@ MonoBehaviour:
   m_Name: DenseHard
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.WaveDataSO
   Kind: 0
-  EnemyPrefab: {fileID: 0}
-  Count: 32
-  Health: 1
+  Count: 24
   MoveSpeed: 3.5
   SpawnInterval: 0.25
   Formation: 2
@@ -24,7 +22,7 @@ MonoBehaviour:
   CustomSlots: []
   FormationSwayDistance: 5
   FormationSwayPeriod: 8
-  EggInterval: {x: 2.5, y: 4}
+  EggInterval: {x: 2, y: 3.5}
   EggSpeed: 4
   EntryPath:
   - {x: 6, y: 6}

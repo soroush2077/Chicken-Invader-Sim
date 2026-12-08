@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: RingHard
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.WaveDataSO
   Kind: 0
-  Count: 12
+  Count: 13
   MoveSpeed: 3.5
   SpawnInterval: 0.25
   Formation: 3
   FormationColumns: 6
-  FormationSpacing: {x: 2.9, y: 1.2}
+  FormationSpacing: {x: 2.9, y: 0.8}
   CustomSlots: []
   FormationSwayDistance: 5
   FormationSwayPeriod: 8

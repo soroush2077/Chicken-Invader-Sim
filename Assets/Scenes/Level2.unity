@@ -1144,7 +1144,7 @@ MonoBehaviour:
   eggPool: {fileID: 991723049}
   foodPools:
   - {fileID: 1899660573}
-  foodDropChance: 0.15
+  foodDropChance: 0.22
   previewWave: {fileID: 0}
 --- !u!1 &1899660571
 GameObject:
@@ -1192,113 +1192,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.PrefabPool
   prefab: {fileID: 8915828572297436832, guid: 60e8b37ab6a7bda498c192625f3c2bdd, type: 3}
   maxStored: 100
---- !u!1 &2145080168
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2145080169}
-  - component: {fileID: 2145080170}
-  m_Layer: 0
-  m_Name: AstroidPool2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2145080169
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145080168}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1042493858}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2145080170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145080168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d3f02543b1867a498e418cf12d33cc9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.PrefabPool
-  prefab: {fileID: 6584358993563055289, guid: 27e5e24ff6d7135439d0b05d69b6055b, type: 3}
-  maxStored: 100
---- !u!1001 &7876094036568714538
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1775592482221722113, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: 'levels.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: a71931c6865529c4aacb93832daef3d9, type: 2}
-    - target: {fileID: 2751859324309743809, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_Name
-      value: GameManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -7.659
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.59547
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
 --- !u!1 &1900000000
 GameObject:
   m_ObjectHideFlags: 0
@@ -1463,21 +1356,6 @@ Transform:
   - {fileID: 1900000011}
   m_Father: {fileID: 1900000001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1900000013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
-  firstTile: {fileID: 1900000009}
-  secondTile: {fileID: 1900000012}
-  scrollSpeed: 0.14
 --- !u!1 &1900000007
 GameObject:
   m_ObjectHideFlags: 0
@@ -1662,6 +1540,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1900000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
+  firstTile: {fileID: 1900000009}
+  secondTile: {fileID: 1900000012}
+  scrollSpeed: 0.14
 --- !u!1 &1900000014
 GameObject:
   m_ObjectHideFlags: 0
@@ -1880,21 +1773,6 @@ Transform:
   - {fileID: 1900000026}
   m_Father: {fileID: 1900000001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1900000028
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000020}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
-  firstTile: {fileID: 1900000024}
-  secondTile: {fileID: 1900000027}
-  scrollSpeed: 0.29
 --- !u!1 &1900000022
 GameObject:
   m_ObjectHideFlags: 0
@@ -2079,6 +1957,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1900000028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
+  firstTile: {fileID: 1900000024}
+  secondTile: {fileID: 1900000027}
+  scrollSpeed: 0.29
 --- !u!1 &1900000029
 GameObject:
   m_ObjectHideFlags: 0
@@ -2113,21 +2006,6 @@ Transform:
   - {fileID: 1900000035}
   m_Father: {fileID: 1900000001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1900000037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
-  firstTile: {fileID: 1900000033}
-  secondTile: {fileID: 1900000036}
-  scrollSpeed: 0.45
 --- !u!1 &1900000031
 GameObject:
   m_ObjectHideFlags: 0
@@ -2312,6 +2190,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1900000037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
+  firstTile: {fileID: 1900000033}
+  secondTile: {fileID: 1900000036}
+  scrollSpeed: 0.45
 --- !u!1 &1900000038
 GameObject:
   m_ObjectHideFlags: 0
@@ -2346,21 +2239,6 @@ Transform:
   - {fileID: 1900000044}
   m_Father: {fileID: 1900000001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1900000046
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
-  firstTile: {fileID: 1900000042}
-  secondTile: {fileID: 1900000045}
-  scrollSpeed: 0.71
 --- !u!1 &1900000040
 GameObject:
   m_ObjectHideFlags: 0
@@ -2545,6 +2423,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1900000046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72a1ccd6ec5b81948a31f568e703fd10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.ParallaxStrip
+  firstTile: {fileID: 1900000042}
+  secondTile: {fileID: 1900000045}
+  scrollSpeed: 0.71
 --- !u!1 &1900000047
 GameObject:
   m_ObjectHideFlags: 0
@@ -2588,7 +2481,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e241924df38059f459231cd7e9755a1f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.SceneVfx
   cameraShake: {fileID: 1900000110}
   spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
@@ -2608,7 +2501,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7220614c20d9a6e40ad6c70f641b1a96, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.RenderCameraShake
   duration: 0.22
   amplitude: 0.12
@@ -2622,13 +2515,120 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
   m_IsGlobal: 1
   priority: 0
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 7ceeb4cb3e794d788a72265f7cc85d20, type: 2}
+--- !u!1 &2145080168
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2145080169}
+  - component: {fileID: 2145080170}
+  m_Layer: 0
+  m_Name: AstroidPool2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2145080169
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145080168}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1042493858}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2145080170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2145080168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d3f02543b1867a498e418cf12d33cc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChickenInvader.PrefabPool
+  prefab: {fileID: 6584358993563055289, guid: 27e5e24ff6d7135439d0b05d69b6055b, type: 3}
+  maxStored: 100
+--- !u!1001 &7876094036568714538
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1775592482221722113, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: 'levels.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a71931c6865529c4aacb93832daef3d9, type: 2}
+    - target: {fileID: 2751859324309743809, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_Name
+      value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.659
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.59547
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4077619987345165955, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9dd9fb0ca2502c94b9bcf2273e0870bb, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -8,6 +8,7 @@ namespace ChickenInvader
     {
         [SerializeField, Min(0.01f)] private float fallSpeed = 2f;
         [SerializeField, Min(0.1f)] private float lifetime = 12f;
+        [SerializeField, Min(0)] private int maxPowerScore = 300;
         private bool collected;
         private float expiresAt;
         private Camera playAreaCamera;
@@ -40,7 +41,7 @@ namespace ChickenInvader
             var manager = GameManager.Instance;
             if (manager == null || !manager.AllowsGameplay) return;
             collected = true;
-            manager.UpgradeWeapon();
+            if (!manager.UpgradeWeapon()) manager.AddScore(maxPowerScore);
             GameAudio.Play(AudioCue.LaserUpgrade);
             Destroy(gameObject);
         }

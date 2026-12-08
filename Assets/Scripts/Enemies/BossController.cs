@@ -12,6 +12,8 @@ namespace ChickenInvader
     [RequireComponent(typeof(Health), typeof(Rigidbody2D))]
     public sealed class BossController : MonoBehaviour
     {
+        private const float EnragedSeconds = 6f;
+        private const float CooldownSeconds = 6f;
         [SerializeField] private Transform eggPoint;
         [SerializeField] private BossSpecialAttack specialAttack;
         [SerializeField, Min(0.1f)] private float moveSpeed = 3f;
@@ -23,6 +25,8 @@ namespace ChickenInvader
         [SerializeField, Min(0.5f)] private float barrageDuration = 3.5f;
         [SerializeField, Min(0.5f)] private float specialDuration = 2.4f;
         [SerializeField, Range(1, 4)] private int summonCount = 2;
+        [SerializeField, Range(1, 99)] private int enrageAtPercent = 30;
+        [SerializeField, Min(0)] private int defeatScore = 2000;
         [SerializeField] private BossState state;
 
         private readonly HashSet<PooledObject> eggs = new HashSet<PooledObject>();
@@ -38,10 +42,12 @@ namespace ChickenInvader
         private Vector2 specialOrigin;
         private Vector2 diveTarget;
         private float elapsed;
+        private double cooldownEndsAt;
         private float nextShot;
         private float nextSummon;
 
         public BossState CurrentState => state;
+        internal int DefeatScore => defeatScore;
         public Health Health { get; private set; }
         public event Action<BossController> Defeated;
 
@@ -119,8 +125,12 @@ namespace ChickenInvader
         {
             if (!IsFighting || Health.IsDead) return;
 
-            BossState urgentState = NextState(state, Health.CurrentHealth, Health.MaxHealth, false);
+            bool shouldEnrage = cooldownEndsAt > 0d
+                ? Time.fixedTimeAsDouble >= cooldownEndsAt
+                : Health.CurrentHealth * 100L <= Health.MaxHealth * (long)enrageAtPercent;
+            BossState urgentState = NextState(state, shouldEnrage, false);
             if (urgentState != state) EnterState(urgentState);
+            RemoveEscapedMinions();
             elapsed += Time.fixedDeltaTime;
             bool finished = false;
             switch (state)
@@ -138,28 +148,32 @@ namespace ChickenInvader
                     break;
                 case BossState.Enraged:
                     TickEnraged();
+                    finished = elapsed >= EnragedSeconds;
                     break;
             }
 
-            BossState next = NextState(state, Health.CurrentHealth, Health.MaxHealth, finished);
+            BossState next = NextState(state, shouldEnrage, finished);
             if (next != state) EnterState(next);
         }
 
-        internal static BossState NextState(BossState current, int health, int maxHealth, bool stateFinished)
+        internal static BossState NextState(BossState current, bool shouldEnrage, bool stateFinished)
         {
             if (current == BossState.Entering)
             {
                 if (!stateFinished) return current;
-                return health * 10L < maxHealth * 3L ? BossState.Enraged : BossState.Barrage;
+                return shouldEnrage ? BossState.Enraged : BossState.Barrage;
             }
+            if (current == BossState.Enraged) return stateFinished ? BossState.Barrage : current;
             if (current != BossState.Barrage && current != BossState.Special) return current;
-            if (health * 10L < maxHealth * 3L) return BossState.Enraged;
+            if (shouldEnrage) return BossState.Enraged;
             if (!stateFinished) return current;
             return current == BossState.Barrage ? BossState.Special : BossState.Barrage;
         }
 
         private void EnterState(BossState next)
         {
+            if (state == BossState.Enraged && next == BossState.Barrage)
+                cooldownEndsAt = Time.fixedTimeAsDouble + CooldownSeconds;
             state = next;
             elapsed = 0f;
             nextShot = 0.35f;
@@ -216,6 +230,13 @@ namespace ChickenInvader
                 nextShot = elapsed + barrageInterval * 0.55f;
             }
 
+            if (elapsed < nextSummon) return;
+            nextSummon = elapsed + 3f;
+            if (minions.Count + summonCount <= summonCount * 2) SummonMinions();
+        }
+
+        private void RemoveEscapedMinions()
+        {
             for (int i = minions.Count - 1; i >= 0; i--)
             {
                 var minion = minions[i];
@@ -229,10 +250,6 @@ namespace ChickenInvader
                 minions.RemoveAt(i);
                 RemoveMinion(minion);
             }
-
-            if (elapsed < nextSummon) return;
-            nextSummon = elapsed + 3f;
-            if (minions.Count + summonCount <= summonCount * 2) SummonMinions();
         }
 
         private void SummonMinions()
